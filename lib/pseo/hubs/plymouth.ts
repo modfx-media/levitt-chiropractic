@@ -81,6 +81,36 @@ export const plymouth: PseoHub = {
         body: "Dog trails are listed at 4.6 miles, on a six-foot, non-retractable leash, and dogs are not permitted on the ski trails in winter[^french-park]. The 30-acre Nature Exploration Area is an ungroomed turf loop around a pond and wetlands — a different surface than the paved Trail at Your Pace. A pier sit, with nearly a mile of shoreline and an accessible fishing pier listed on the same page, should be named separately from either of those walks.",
         sourceId: "french-park",
       },
+      {
+        title: "The visitor center keeps published hours even when it is not staffed",
+        body: "Three Rivers lists the French Regional Park visitor center as open 8 a.m. to 4:30 p.m. year-round, with staff on site 11 a.m. to 4:30 p.m. Monday through Friday and a self-registration option outside those staffed hours[^french-park]. A mid-morning weekday sit near the visitor center is therefore a different plan than a Saturday morning when you will be signing yourself in.",
+        sourceId: "french-park",
+      },
+      {
+        title: "Picnic reservations, disc golf, and a short season of miniature golf are listed separately",
+        body: "The same official park page lists 25 picnic areas, eight of them reservable through a weekday reservation office at 763-694-7754, plus an 18-hole disc-golf course and a nine-hole miniature golf course that runs Memorial Day through Labor Day and is closed on Mondays except holidays[^french-park]. None of those is a substitute for the 5.8-mile ski week, and none of them changes the fact that the chiropractic visit is still in Saint Louis Park.",
+        sourceId: "french-park",
+      },
+      {
+        title: "Parking at French includes eight EV chargers and a listed overflow lot",
+        body: "Three Rivers lists about 110 parking spaces at French Regional Park, an overflow lot, and eight electric-vehicle chargers[^french-park]. If you are coming from a charger stall rather than from a 394 ramp, say so when you book, because the clock on that morning is not the same as a through trip down 169.",
+        sourceId: "french-park",
+      },
+      {
+        title: "The same official park page also lists volleyball, horseshoes, and a driving range",
+        body: "Three Rivers lists four sand volleyball courts, two horseshoe pits, and an eight-bay driving range at Clifton E. French Regional Park, along with tennis, pickleball, and basketball[^french-park]. Those courts and the range are not the 5.8-mile ski week, and they are not the 1.1-mile paved Trail at Your Pace. If a driving-range morning or a court sit filled the week, name that, rather than “a day at French Park.”",
+        sourceId: "french-park",
+      },
+      {
+        title: "The weekday reservation office is staffed 11 a.m. to 4:30 p.m. at 763-694-7754",
+        body: "Three Rivers lists a weekday reservation office for French Regional Park, staffed 11 a.m. to 4:30 p.m., at 763-694-7754, and it also lists recreation@threeriversparks.org as a contact for those reservations[^french-park]. Calling that office about a picnic site is a different Plymouth morning than a self-registration visit at the visitor center, and it is not the same clock as a 394 run to Saint Louis Park. If a reservation call filled the start of the day, say so when you book here.",
+        sourceId: "french-park",
+      },
+      {
+        title: "Miniature golf at French Park is listed at $5 and $6 in a short summer season",
+        body: "The official Three Rivers page lists the nine-hole miniature golf course at French Regional Park as a Memorial Day through Labor Day operation, closed on Mondays except holidays, with fees of $5 and $6[^french-park]. That short-season course is not the 18-hole disc-golf layout, and it is not a reason to treat a midwinter weekday as a miniature-golf morning. If a summer mini-golf stop filled the week, name that specifically when you book.",
+        sourceId: "french-park",
+      },
     ],
   },
   diagram: {
@@ -161,6 +191,7 @@ export const plymouth: PseoHub = {
       { q: "Are the beach, the pier, and the trails at the same park?", a: "The official Three Rivers page lists a swimming beach, a fishing pier, lighted trails, and a visitor center together at Clifton E. French Regional Park, 12605 Rockford Road, on the north shore of Medicine Lake. Tell us which of those you actually used, and whether you were also on the water. Those are not interchangeable loads." },
       { q: "How long is the short paved loop at French Regional Park?", a: "Three Rivers lists a paved 1.1-mile Trail at Your Pace near the visitor center, with rest stops every quarter mile, plus a paved loop between the visitor center and the beach. Spring through fall, hiking mileage is listed at 10.4 miles; in winter it drops to 2.7 miles." },
       { q: "When is the Medicine Lake swimming beach open?", a: "The official page lists the beach as open from Memorial Day weekend through Labor Day, 9 a.m. to 8 p.m. daily, at Clifton E. French Regional Park, 12605 Rockford Road." },
+      { q: "If I reserved a picnic site at French Park, what should I mention?", a: "The official park page lists a weekday reservation office, 11 a.m. to 4:30 p.m., at 763-694-7754, and recreation@threeriversparks.org. Eight of the 25 picnic areas are reservable. Name a reserved picnic site, rather than only “French Park,” if that is how the week started." },
     ],
   },
   related: {
