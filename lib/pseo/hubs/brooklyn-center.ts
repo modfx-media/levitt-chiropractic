@@ -119,6 +119,16 @@ export const brooklynCenter: PseoHub = {
         body: "The same Wikipedia geography places all of Brooklyn Center in the state’s deciduous-forest biome and in plant hardiness zone 4B, with an average minimum extreme temperature of −25 to −20 degrees Fahrenheit, and it cites a 2024 American Community Survey estimate of 11,164 households with an average of 2.87 persons per household[^brooklyn-center-wiki]. Those climate and household marks belong in a Brooklyn Center fact sheet. They do not rewrite which ramp — 694, Highway 100, or Highway 252 — you actually used to reach the suite.",
         sourceId: "brooklyn-center-wiki",
       },
+      {
+        title: "Wikipedia’s census table peaks at 35,173 residents in 1970, after 24,356 in 1960",
+        body: "Wikipedia’s historical population table lists 788 residents in 1920, 1,344 in 1930, and 1,870 in 1940, then jumps to 4,284 in 1950 and 24,356 in 1960 — the precise 1960 figure behind the already-cited “more than 24,000” Brookdale-era mark[^brooklyn-center-wiki]. The table then peaks at 35,173 in 1970, and records 31,230 in 1980 and 28,887 in 1990, before the 2000, 2010, and 2020 counts already used above[^brooklyn-center-wiki]. If a conversation jumps from the 1911 village to the 2020 count, these mid-century rungs are the missing steps.",
+        sourceId: "brooklyn-center-wiki",
+      },
+      {
+        title: "Earle Brown was the heir of Captain John Martin, and the city sits in a two-creek watershed commission",
+        body: "The 1963 commercial chapter on the same page identifies Earle Brown as the heir of Captain John Martin, who had been one of the wealthiest men in Minneapolis[^brooklyn-center-wiki]. The geography section also records that the city is a member of the Shingle Creek and West Mississippi Watershed Management Commission, which manages lakes, streams, and wetlands in this area[^brooklyn-center-wiki]. Those estate and watershed facts belong on a Brooklyn Center fact sheet. They do not rewrite whether the week started on Brooklyn Boulevard, at 6155 Earle Brown Drive, or on 694.",
+        sourceId: "brooklyn-center-wiki",
+      },
     ],
   },
   diagram: {

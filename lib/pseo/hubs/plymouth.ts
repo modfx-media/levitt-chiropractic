@@ -111,6 +111,11 @@ export const plymouth: PseoHub = {
         body: "The official Three Rivers page lists the nine-hole miniature golf course at French Regional Park as a Memorial Day through Labor Day operation, closed on Mondays except holidays, with fees of $5 and $6[^french-park]. That short-season course is not the 18-hole disc-golf layout, and it is not a reason to treat a midwinter weekday as a miniature-golf morning. If a summer mini-golf stop filled the week, name that specifically when you book.",
         sourceId: "french-park",
       },
+      {
+        title: "A boat launch at French requires a trailer parking pass, and ski reservations go to 763-559-6700",
+        body: "The official Three Rivers page also lists the Medicine Lake and Bassett Creek Regional Trails as routes that can start at French Regional Park, and it requires a daily or annual trailer parking pass for visitors launching their own watercraft[^french-park]. The French Visitor Center telephone is 763-694-7750, and ski-trail reservations — encouraged up to seven days in advance — can be made by calling 763-559-6700 during regular business hours; the lighted cross-country ski trails are listed as groomed daily[^french-park]. A boat-launch morning that needed a trailer pass, or a reserved ski slot, is not the same week as the 1.1-mile Trail at Your Pace. Name which one you actually used.",
+        sourceId: "french-park",
+      },
     ],
   },
   diagram: {
