@@ -4,7 +4,7 @@
  *  the day the hub copy actually changed.
  *
  *  Batch 1 (PR #11), batch 2 (PR #12), batch 3 (PR #14), and batch 4
- *  (PR #15) were written on 2026-11-25; batch 5 on 2026-11-26.
+ *  (PR #15) were written on 2026-11-25; batch 5 on 2026-11-26; batch 6 on 2026-11-27; batch 7 on 2026-11-30.
  */
 export const PSEO_HUB_CONTENT_LASTMOD: Record<string, string> = {
   // Batch 1 — copy rewritten 2026-11-25
@@ -31,7 +31,7 @@ export const PSEO_HUB_CONTENT_LASTMOD: Record<string, string> = {
   "/areas-we-serve/orono": "2026-11-27",
   "/areas-we-serve/burnsville": "2026-11-25",
   // Batch 4 — copy written 2026-11-25
-  "/areas-we-serve/lauderdale": "2026-11-25",
+  "/areas-we-serve/lauderdale": "2026-11-30",
   "/areas-we-serve/columbia-heights": "2026-11-25",
   "/areas-we-serve/arden-hills": "2026-11-25",
   // Batch 5 — copy written 2026-11-26
@@ -39,7 +39,11 @@ export const PSEO_HUB_CONTENT_LASTMOD: Record<string, string> = {
   "/areas-we-serve/savage": "2026-11-26",
   "/areas-we-serve/brooklyn-park": "2026-11-26",
   // Batch 6 — copy written 2026-11-27
-  "/areas-we-serve/chanhassen": "2026-11-27",
+  "/areas-we-serve/chanhassen": "2026-11-30",
   "/areas-we-serve/eden-prairie": "2026-11-27",
-  "/areas-we-serve/plymouth": "2026-11-27",
+  "/areas-we-serve/plymouth": "2026-11-30",
+  // Batch 7 — copy written 2026-11-30
+  "/areas-we-serve/brooklyn-center": "2026-11-30",
+  "/areas-we-serve/crystal": "2026-11-30",
+  "/areas-we-serve/new-hope": "2026-11-30",
 };

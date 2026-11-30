@@ -9,6 +9,9 @@ const wikiB = (id: string, title: string, slug: string): PseoSource => ({ id, ti
 const official = (id: string, title: string, publisher: string, url: string): PseoSource => ({ id, title, publisher, url, accessed: B });
 const officialC = (id: string, title: string, publisher: string, url: string): PseoSource => ({ id, title, publisher, url, accessed: C });
 const officialD = (id: string, title: string, publisher: string, url: string): PseoSource => ({ id, title, publisher, url, accessed: D });
+const E = "2026-11-30";
+const officialE = (id: string, title: string, publisher: string, url: string): PseoSource => ({ id, title, publisher, url, accessed: E });
+const wikiE = (id: string, title: string, slug: string): PseoSource => ({ id, title, publisher: "Wikipedia", url: `https://en.wikipedia.org/wiki/${slug}`, accessed: E });
 const pubmed = (id: string, title: string, pmid: string, journal: string): PseoSource => ({ id, title, publisher: `${journal} (PubMed ${pmid})`, url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, accessed: A });
 
 /** Every source here was fetched on the accessed date while writing the hub copy. */
@@ -131,4 +134,18 @@ export const SRC = {
   plymouthAbout: officialD("plymouth-about", "About", "City of Plymouth, MN", "https://www.plymouthmn.gov/about"),
   plymouthCensus: officialD("plymouth-census", "QuickFacts: Plymouth city, Minnesota", "U.S. Census Bureau", "https://www.census.gov/quickfacts/plymouthcityminnesota"),
   frenchPark: officialD("french-park", "Clifton E. French Regional Park", "Three Rivers Park District", "https://www.threeriversparks.org/location/french-regional-park"),
+  brooklynCenterWiki: wikiE("brooklyn-center-wiki", "Brooklyn Center, Minnesota", "Brooklyn_Center,_Minnesota"),
+  heritageCenter: officialE("heritage-center", "Heritage Center of Brooklyn Center", "Heritage Center of Brooklyn Center", "https://heritagecenter.mn/"),
+  crystalAbout: officialE("crystal-about", "About Crystal", "City of Crystal", "https://www.crystalmn.gov/our_city/about_crystal"),
+  crystalHistory: officialE("crystal-history", "History", "City of Crystal", "https://www.crystalmn.gov/our_city/history"),
+  crystalCommunityCenter: officialE("crystal-cc", "Crystal Community Center", "City of Crystal", "https://www.crystalmn.gov/resident/parks_and_recreation/community_center"),
+  crystalAirport: officialE("crystal-airport", "Crystal Airport", "Metropolitan Airports Commission", "https://metroairports.org/crystal-airport"),
+  newHopeHistory: officialE("nh-history", "New Hope History", "City of New Hope", "https://www.newhopemn.gov/live/community/new_hope_history"),
+  newHopeCensus: officialE("nh-census", "2020 Census", "City of New Hope", "https://www.newhopemn.gov/city_hall/2020_census"),
+  newHopeFacilities: officialE("nh-facilities", "Facilities", "City of New Hope", "https://www.newhopemn.gov/city_hall/parks_and_recreation/facilities"),
+  newHopeTrails: officialE("nh-trails", "Parks and Trails", "City of New Hope", "https://www.newhopemn.gov/city_hall/parks_and_recreation/parks_and_trails"),
+  newHopeIce: officialE("nh-ice", "Ice Arena", "City of New Hope", "https://www.newhopemn.gov/city_hall/parks_and_recreation/ice_arena"),
+  newHopeAquatic: officialE("nh-aquatic", "Aquatic Park", "City of New Hope", "https://www.newhopemn.gov/city_hall/parks_and_recreation/aquatic_park"),
+  newHopeGolf: officialE("nh-golf", "Golf Course", "City of New Hope", "https://www.newhopemn.gov/city_hall/parks_and_recreation/golf_course"),
+  newHopeWelcome: officialE("nh-welcome", "Welcome to New Hope", "City of New Hope", "https://www.newhopemn.gov/live/community/welcome_to_new_hope"),
 } satisfies Record<string, PseoSource>;

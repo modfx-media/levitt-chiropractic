@@ -76,6 +76,26 @@ export const chanhassen: PseoHub = {
         body: "The additional gated access at 3210 West 82nd Street, Chanhassen, is listed primarily for farm-based classes, events, and winter trails, not as a substitute for the Chaska gatehouse[^arboretum-directions]. A winter-trail morning at that farm gate is a different outing than a Highway 5 sit, and it is not a visit to the main gardens in Chaska.",
         sourceId: "arboretum-directions",
       },
+      {
+        title: "Timed tickets are required for a Paisley Park tour; the cafe is a separate stop",
+        body: "The official Paisley Park site requires a timed ticket to enter a tour, and it treats the NPG Club and Cafe as a visit you can make during regular business hours without that ticket[^paisley-official]. A tour block and a cafe stop are not the same sit, and they do not put the same number of cars on Audubon Road. If you will already be at 7801 Audubon Road, say which of those two you are actually doing.",
+        sourceId: "paisley-official",
+      },
+      {
+        title: "Census 25,947 is the 2020 count, not a later estimate we are inventing",
+        body: "QuickFacts lists 25,947 people in Chanhassen at the 2020 census[^chanhassen-census]. We use that figure when we describe the size of the starting city, and we do not pad it with an unofficial later number. The 14-mile trip still ends at one suite in Saint Louis Park, no matter how the census count is rounded in conversation.",
+        sourceId: "chanhassen-census",
+      },
+      {
+        title: "Paisley Park’s published street address is 7801 Audubon Road, Chanhassen",
+        body: "The official Paisley Park site places the building at 7801 Audubon Road, Chanhassen, Minnesota 55317[^paisley-official]. That is a mid-town Chanhassen start, not a Highway 5-only start, and it is not the Minnesota Landscape Arboretum, which the University lists at 3675 Arboretum Drive in Chaska. If you are already on Audubon Road, say whether the morning is a timed tour or a cafe stop without that ticket.",
+        sourceId: "paisley-official",
+      },
+      {
+        title: "A cafe or NPG Club visit without a ticket is still a 7801 Audubon Road start",
+        body: "The official Paisley Park page treats a timed tour as a ticketed entry and treats the NPG Club and Cafe as a separate, regular-hours stop that does not use that ticket[^paisley-official]. Both still begin at 7801 Audubon Road, Chanhassen, MN 55317. A cafe morning and a tour-block morning put a different number of minutes on Audubon Road, and neither one is a trip that started at the Minnesota Landscape Arboretum in Chaska. Say which of those two Audubon Road stops you actually made.",
+        sourceId: "paisley-official",
+      },
     ],
   },
   diagram: {
@@ -156,6 +176,7 @@ export const chanhassen: PseoHub = {
       { q: "Where do people park at the Dinner Theatres?", a: "The theatre’s official contact page lists the address as 501 West 78th Street and notes the Southwest Transit ramp next door. If you parked on that ramp, or walked from it to a seat, say so. A ramp walk and a long theatre seat are not the same load." },
       { q: "Is Paisley Park open every weekday?", a: "No. The official site says tours run Thursday through Monday, and that Tuesday and Wednesday are closed. Tickets are timed and required for entry. The NPG Club and Cafe can be visited during regular business hours without a tour ticket." },
       { q: "How much of Highway 5 is actually in Chanhassen on the way to the Arboretum?", a: "Official directions stay on Highway 5 for nine miles through Chanhassen. Just past State Highway 41 a brown sign marks the approach, and the left turn onto Arboretum Drive leads to the gatehouse in Chaska, at 3675 Arboretum Drive." },
+      { q: "If I was at 7801 Audubon Road, do I need to say whether it was a tour or the cafe?", a: "Yes. The official site requires a timed ticket for a tour and allows the NPG Club and Cafe during regular business hours without that ticket. Those are two different sits at the same street address, and they are not an Arboretum morning at 3675 Arboretum Drive." },
     ],
   },
   related: {

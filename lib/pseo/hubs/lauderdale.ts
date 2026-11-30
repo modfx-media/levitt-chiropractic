@@ -55,6 +55,16 @@ export const lauderdale: PseoHub = {
         body: "On this little map, a lot of people work at a dining table, a borrowed desk, or a laptop on a couch, then get into a car and sit on 94[^lauderdale]. We ask about the chair you actually use, not a theoretical office chair, because the first stiff segment often starts there and only gets louder on the freeway.",
         sourceId: "lauderdale",
       },
+      {
+        title: "The village was incorporated on January 21, 1949, and it uses two ZIP codes",
+        body: "The official census geography for Lauderdale records incorporation on January 21, 1949, an elevation of 971 feet, and two ZIP codes, 55108 and 55113[^lauderdale]. City Hall is listed at 1891 Walnut Street in 55113. The earlier name, Rose Hill, and the 1949 date are the same civic story; the two ZIPs are the mailing detail. Neither one changes the nine-mile trip to Saint Louis Park.",
+        sourceId: "lauderdale",
+      },
+      {
+        title: "The 2020 median age in Lauderdale was 33.4 years",
+        body: "On the 2020 census, Lauderdale’s 2,271 residents had a median age of 33.4 years, with 12.9 percent under 18 and 14.5 percent 65 or older[^lauderdale]. Those figures describe a small, close-packed Ramsey County grid. They are not a reason to invent a “young city” or “retirement city” story on top of a week that is usually a short block plus a westbound 94 sit.",
+        sourceId: "lauderdale",
+      },
     ],
   },
   diagram: {
