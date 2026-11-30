@@ -99,6 +99,11 @@ export const crystal: PseoHub = {
         body: "The about page names the Crystal Cove Aquatic Center among the city’s amenities, alongside the Community Center, parks and trails, and the redeveloped Crystal Shopping Center[^crystal-about]. Crystal Cove is not 4800 Douglas Drive, and it is not City Hall at 4141 Douglas Drive. If a swim morning there shaped the week, name Crystal Cove, not a generic “rec day.”",
         sourceId: "crystal-about",
       },
+      {
+        title: "John Ware Dow arrived on March 26, 1852, and Crystal Lake Township was organized as 24 sections in 1860",
+        body: "The official history names John Ware Dow as the first settler of Crystal Lake Township, arriving on March 26, 1852, followed the next day by John C. Bohanon, and later that year by Mrs. Rhoda Bean and family, Joel and Eben Howe, John M. Snow, Hiram Armstrong, David Smith, John Wesley Dow, George Camp, and L.P. Warren[^crystal-history]. A caucus to nominate officers for the new town was held at the house of J.D. Malbon on March 24, 1860, and the first election was held at the same place[^crystal-history]. In 1860, Hennepin County authorized the organization of Crystal Lake Township, consisting of 24 sections of land, bounded on the west by the Town of Plymouth, the north by Brooklyn, the east by the Mississippi River, and the south by the Town of Minneapolis[^crystal-history]. Those 1852–1860 names and the 24-section township outline belong in a Crystal history. They do not change the exam address at Suite 201.",
+        sourceId: "crystal-history",
+      },
     ],
   },
   diagram: {

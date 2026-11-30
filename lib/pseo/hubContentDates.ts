@@ -4,7 +4,7 @@
  *  the day the hub copy actually changed.
  *
  *  Batch 1 (PR #11), batch 2 (PR #12), batch 3 (PR #14), and batch 4
- *  (PR #15) were written on 2026-11-25; batch 5 on 2026-11-26; batch 6 on 2026-11-27; batch 7 on 2026-11-30.
+ *  (PR #15) were written on 2026-11-25; batch 5 on 2026-11-26; batch 6 on 2026-11-27; batch 7 and batch 8 on 2026-11-30.
  */
 export const PSEO_HUB_CONTENT_LASTMOD: Record<string, string> = {
   // Batch 1 — copy rewritten 2026-11-25
@@ -46,4 +46,8 @@ export const PSEO_HUB_CONTENT_LASTMOD: Record<string, string> = {
   "/areas-we-serve/brooklyn-center": "2026-11-30",
   "/areas-we-serve/crystal": "2026-11-30",
   "/areas-we-serve/new-hope": "2026-11-30",
+  // Batch 8 — copy written 2026-11-30
+  "/areas-we-serve/saint-anthony": "2026-11-30",
+  "/areas-we-serve/new-brighton": "2026-11-30",
+  "/areas-we-serve/west-saint-paul": "2026-11-30",
 };

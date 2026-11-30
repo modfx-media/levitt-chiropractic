@@ -119,6 +119,11 @@ export const newHope: PseoHub = {
         body: "The facilities page lists a softball field at Begin Park, 5407 Wisconsin Ave N; at Holiday Park, 9024 47th Ave N; and a lighted softball field at Victory Park, 5550 International Pkwy[^nh-facilities]. Meadow Lake Elementary School Park is listed separately at 8525 62nd Ave N. None of those is Civic Center Park on Xylon, and none of them is the lighted football and baseball field at 8810 49th Ave N. If a softball diamond filled the week, name Begin, Holiday, or Victory by its street address.",
         sourceId: "nh-facilities",
       },
+      {
+        title: "The Ice Arena Endowment Fund was established in 2008, and skate rentals run from Youth 8 to Adult 13",
+        body: "The official ice-arena page records that in 2008 the New Hope City Council established the New Hope Ice Arena Endowment Fund to help pay for capital improvement needs at the arena, and it lists Troy Ciernia as Ice Arena Manager, with a telephone of 763-531-5181 at 4949 Louisiana Ave N[^nh-ice]. The same page says skate rental is available during open skating and skating school, with hockey and figure skates in sizes Youth 8 to Adult 13[^nh-ice]. The official golf page lists 763-531-5178 as the reservation number at 8130 Bass Lake Road, notes that the facility can comfortably accommodate groups of about 75 people, and adds a fee of $105 per hour for security if alcohol is being served[^nh-golf]. An endowment question, a rental-skate morning, or a reserved outing for about 75 people is a different New Hope start than a civic desk day at 4401 Xylon. Name the one you actually had.",
+        sourceId: "nh-ice",
+      },
     ],
   },
   diagram: {
