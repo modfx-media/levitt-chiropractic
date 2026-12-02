@@ -12,6 +12,7 @@ import {
 
 import type { ServedCity } from "@/lib/areasData";
 import { pseoServices } from "@/lib/pseoServices";
+import { KEPT_CITY_SERVICES, cityServicePublicHref } from "@/lib/cityServiceRetention";
 import { siteConfig } from "@/lib/siteConfig";
 import { areasWeServeDefaults } from "@/lib/designed/defaults/areasWeServe";
 import { mergeContent } from "@/lib/designed/merge";
@@ -75,7 +76,6 @@ export default function AreasWeServeContent({
   }, [servedCities, region, query]);
 
   const totalServices = pseoServices.length;
-  const totalPages = servedCities.length * pseoServices.length;
 
   return (
     <>
@@ -101,10 +101,9 @@ export default function AreasWeServeContent({
           className="pointer-events-none absolute -right-32 bottom-0 -z-10 h-96 w-96 rounded-full bg-[#1E3A5F]/60 blur-[140px]"
         />
         <div className="relative mx-auto max-w-7xl px-6">
-          <div className="grid gap-5 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2">
             <Stat label={copy.statCitiesLabel} target={servedCities.length} suffix="" />
             <Stat label={copy.statServicesLabel} target={totalServices} suffix="" />
-            <Stat label={copy.statPagesLabel} target={totalPages} suffix={copy.statPagesSuffix} />
           </div>
         </div>
       </section>
@@ -325,7 +324,7 @@ export default function AreasWeServeContent({
             />
             <p className="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg">
               {copy.directoryBody ||
-                `Browse all ${totalPages.toLocaleString()} local service pages grouped by community. Click any city to expand the ${totalServices} services available there.`}
+                `Browse each community page. Service details live on our main service pages, plus a small set of Minneapolis guides that have documented search demand.`}
             </p>
           </motion.div>
 
@@ -362,10 +361,13 @@ export default function AreasWeServeContent({
                       {c.name} {copy.overviewLabel}
                     </Link>
                   </li>
-                  {pseoServices.map((s) => (
-                    <li key={s.slug}>
+                  {KEPT_CITY_SERVICES.filter((entry) => entry.citySlug === c.slug).map((entry) => {
+                    const service = pseoServices.find((s) => s.slug === entry.serviceSlug);
+                    if (!service) return null;
+                    return (
+                    <li key={entry.serviceSlug}>
                       <Link
-                        href={`/areas-we-serve/${c.slug}/${s.slug}`}
+                        href={cityServicePublicHref(entry.citySlug, entry.serviceSlug)}
                         className="flex items-start gap-2 rounded-md px-2 py-1.5 text-sm text-slate-700 transition-colors hover:bg-orange-50 hover:text-[#F97316]"
                       >
                         <span
@@ -373,11 +375,12 @@ export default function AreasWeServeContent({
                           className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#F97316]/60"
                         />
                         <span>
-                          {s.name} <span className="text-slate-400">{copy.inCityLabel} {c.name}</span>
+                          {service.name} <span className="text-slate-400">{copy.inCityLabel} {c.name}</span>
                         </span>
                       </Link>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ul>
               </details>
             ))}

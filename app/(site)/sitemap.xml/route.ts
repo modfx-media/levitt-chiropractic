@@ -11,10 +11,11 @@ const SITEMAP_EXCLUSIONS = new Set([
 import { getServedCities, citySitemapPriority } from "@/lib/areasData";
 import { isRetiredAreaPath } from "@/lib/areaRetirement";
 import { pseoServices } from "@/lib/pseoServices";
+import { isKeptCityService } from "@/lib/cityServiceRetention";
 import { getAllPosts } from "@/lib/blog";
 import { getLiveRankedBlogPosts } from "@/lib/ranked/posts";
 import { querySitemapOverlay } from "@/lib/cms/queries";
-import { acceptSitemapExtra } from "@/lib/sitemapOverlay";
+import { acceptSitemapExtra, isConsolidatedCityServicePath } from "@/lib/sitemapOverlay";
 import { PSEO_HUB_CONTENT_LASTMOD } from "@/lib/pseo/hubContentDates";
 
 export const dynamic = "force-dynamic";
@@ -33,11 +34,13 @@ export async function GET() {
       changefreq: "monthly",
     })),
     ...servedCities.flatMap<SitemapEntry>((c) =>
-      pseoServices.map<SitemapEntry>((s) => ({
-        path: `/areas-we-serve/${c.slug}/${s.slug}`,
-        priority: Math.max(0.4, citySitemapPriority(c) - 0.15),
-        changefreq: "monthly",
-      })),
+      pseoServices
+        .filter((s) => isKeptCityService(c.slug, s.slug))
+        .map<SitemapEntry>((s) => ({
+          path: `/areas-we-serve/${c.slug}/${s.slug}`,
+          priority: Math.max(0.4, citySitemapPriority(c) - 0.15),
+          changefreq: "monthly",
+        })),
     ),
   ];
 
@@ -65,7 +68,7 @@ export async function GET() {
     ...blogEntries,
   ].filter(
     (e) =>
-      !overlay.skip.has(e.path) && !SITEMAP_EXCLUSIONS.has(e.path) && !isRetiredAreaPath(e.path),
+      !overlay.skip.has(e.path) && !SITEMAP_EXCLUSIONS.has(e.path) && !isRetiredAreaPath(e.path) && !isConsolidatedCityServicePath(e.path),
   );
 
   const existing = new Set(allEntries.map((e) => e.path));

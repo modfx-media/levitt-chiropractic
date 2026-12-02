@@ -79,7 +79,7 @@ export const falconHeights: PseoHub = {
       title: "Quiet streets, and a ten-mile trip that is still worth planning",
       paragraphs: [
         "The residential part of Falcon Heights is small and close-grained, and many people already run errands in {Roseville|/areas-we-serve/roseville} or {Saint Paul|/areas-we-serve/saint-paul}. If that is your pattern, we can often set the visit next to a trip you are already making through those cities.",
-        "Long days on the fairgrounds, or a campus week that leaves the low back sore, are ordinary reasons people in Falcon Heights book a visit. Skim the {back pain treatments|/areas-we-serve/falcon-heights/back-pain-treatments} page if you want a sense of how we usually start. The appointment remains an exam, and if what we find says you should start somewhere else, we would rather tell you that before you plan another run down Snelling or I-94.",
+        "Long days on the fairgrounds, or a campus week that leaves the low back sore, are ordinary reasons people in Falcon Heights book a visit. Skim the {back pain treatments|/back-pain-treatments} page if you want a sense of how we usually start. The appointment remains an exam, and if what we find says you should start somewhere else, we would rather tell you that before you plan another run down Snelling or I-94.",
       ],
     },
     {
@@ -87,7 +87,7 @@ export const falconHeights: PseoHub = {
       title: "Roseville and Lauderdale",
       paragraphs: [
         "Rose Township once included the land that became Roseville, Lauderdale and Falcon Heights[^roseville]. {Lauderdale|/areas-we-serve/lauderdale} is a very small neighbor with a short trip of its own. If you live near that line, tell us; the ten-mile average may be a little long or a little short.",
-        "For a first read on what a visit usually includes, our {common chiropractic conditions|/areas-we-serve/falcon-heights/common-chiropractic-conditions} page is a reasonable starting point. It is not a substitute for the exam.",
+        "For a first read on what a visit usually includes, our {common chiropractic conditions|/common-chiropractic-conditions} page is a reasonable starting point. It is not a substitute for the exam.",
       ],
     },
     {
@@ -149,7 +149,7 @@ export const falconHeights: PseoHub = {
   related: {
     title: "Falcon Heights pages, plus Roseville, Lauderdale, and Saint Paul",
     links: [
-      { href: "/areas-we-serve/falcon-heights/common-chiropractic-conditions", label: "Common conditions", note: "A first read before the exam" },
+      { href: "/common-chiropractic-conditions", label: "Common conditions", note: "A first read before the exam" },
       { href: "/areas-we-serve/roseville", label: "Roseville", note: "The larger township neighbor" },
       { href: "/areas-we-serve/lauderdale", label: "Lauderdale", note: "A very small neighbor from the same township" },
       { href: "/areas-we-serve/saint-paul", label: "Saint Paul", note: "Along the city's southern edge" },

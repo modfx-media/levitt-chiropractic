@@ -74,7 +74,7 @@ export const mapleGrove: PseoHub = {
       title: "Two kinds of tired that come from the same zip code",
       paragraphs: [
         "Boston Scientific's regional research, development and manufacturing campus employs more than 3,000 people in Maple Grove[^maple-grove]. If that is your workweek, we will ask about workbenches, monitors, and how long you stand. If your week is retail or restaurant work in Arbor Lakes, the questions lean toward shoes, floors and how far you walk between stores.",
-        "People coming from a Shoppes shift or a Weaver Lake weekend often want a sense of the approach before they drive thirteen miles. The {back pain treatments|/areas-we-serve/maple-grove/back-pain-treatments} page describes how we usually work with that kind of week. The visit itself remains an exam, and if what we find leans toward a slower timeline or another setting, we will say so before you put another 169 or 94 trip on the calendar.",
+        "People coming from a Shoppes shift or a Weaver Lake weekend often want a sense of the approach before they drive thirteen miles. The {back pain treatments|/back-pain-treatments} page describes how we usually work with that kind of week. The visit itself remains an exam, and if what we find leans toward a slower timeline or another setting, we will say so before you put another 169 or 94 trip on the calendar.",
       ],
     },
     {
@@ -144,8 +144,8 @@ export const mapleGrove: PseoHub = {
   related: {
     title: "Maple Grove pages, plus Plymouth and Brooklyn Park",
     links: [
-      { href: "/areas-we-serve/maple-grove/back-pain-treatments", label: "Back pain care for Maple Grove", note: "Desks, retail days and lake weekends" },
-      { href: "/areas-we-serve/maple-grove/adjustments-and-manipulation", label: "Adjustments", note: "What the first visit actually includes" },
+      { href: "/back-pain-treatments", label: "Back pain care for Maple Grove", note: "Desks, retail days and lake weekends" },
+      { href: "/adjustments-and-manipulation", label: "Adjustments", note: "What the first visit actually includes" },
       { href: "/areas-we-serve/plymouth", label: "Plymouth", note: "On the way toward 394" },
       { href: "/areas-we-serve/brooklyn-park", label: "Brooklyn Park", note: "Along U.S. 169" },
       { href: "/contact", label: "Contact", note: "Hours and directions" },

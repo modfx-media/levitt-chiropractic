@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 
 import { generateMeta } from "@/lib/metadata";
 import { CMSRoute } from "@/components/cms/CMSRoute";
 import { withCMSMeta } from "@/lib/cms/generateMeta";
 import { loadPageContent } from "@/lib/designed/loadPage";
-import { allServedCities, getCityBySlug, withLiveNeighbors } from "@/lib/areasData";
+import { getCityBySlug, withLiveNeighbors } from "@/lib/areasData";
 import { retiredCityTarget } from "@/lib/areaRetirement";
-import { pseoServices, getServiceBySlug } from "@/lib/pseoServices";
+import { getServiceBySlug } from "@/lib/pseoServices";
+import { isKeptCityService, keptCityServiceParams } from "@/lib/cityServiceRetention";
 import { ServiceSchema } from "@/components/seo/ServiceSchema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/jsonLd";
 import { cityServiceFaqs, cityServiceMetaDescription } from "@/lib/areaPageCopy";
+import { keptCityServiceFaqs } from "@/lib/pseo/keptCityServices/copy";
 import AreaServicePageContent from "@/components/areas/AreaServicePageContent";
 
 type Params = { city: string; service: string };
@@ -20,13 +22,7 @@ export const dynamicParams = false;
 export const revalidate = 3600;
 
 export function generateStaticParams(): Params[] {
-  const out: Params[] = [];
-  for (const c of allServedCities) {
-    for (const s of pseoServices) {
-      out.push({ city: c.slug, service: s.slug });
-    }
-  }
-  return out;
+  return keptCityServiceParams();
 }
 
 export async function generateMetadata({
@@ -63,8 +59,10 @@ export default async function Page({
   const found = getCityBySlug(citySlug);
   const service = getServiceBySlug(serviceSlug);
   if (!found || !service) return notFound();
-  const target = retiredCityTarget(found.slug);
-  if (target) permanentRedirect(`/areas-we-serve/${target}/${service.slug}`);
+  if (retiredCityTarget(found.slug) || !isKeptCityService(found.slug, service.slug)) {
+    // Proxy should have already sent a 301. These params are not generated.
+    return notFound();
+  }
   const city = withLiveNeighbors(found);
   const content = await loadPageContent(`/areas-we-serve/${city.slug}/${service.slug}`);
 
@@ -94,7 +92,7 @@ export default async function Page({
       />
       <JsonLd
         id={`ld-faq-${city.slug}-${service.slug}`}
-        data={faqPageJsonLd({ faqs: cityServiceFaqs(city, service) })}
+        data={faqPageJsonLd({ faqs: keptCityServiceFaqs(city, service) ?? cityServiceFaqs(city, service) })}
       />
       <AreaServicePageContent content={content} city={city} service={service} />
     </>

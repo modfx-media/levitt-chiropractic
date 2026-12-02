@@ -67,7 +67,7 @@ export const saintLouisPark: PseoHub = {
       title: "Why a close office still needs a first-visit plan",
       paragraphs: [
         "Living a few minutes away does not make the first visit casual. We still take a history, watch you move, and decide whether chiropractic care is the right next step. The advantage is practical: if we need a short follow-up later in the week, you can often do that without rearranging a whole workday.",
-        "It also means we can be more honest about home work. When the office is close, people are sometimes tempted to skip the exercises and just book another visit. We would rather you do two or three movements well at home and come in when there is a reason to reassess. Our {therapeutic exercise|/areas-we-serve/saint-louis-park/therapeutic-exercise} page explains how those plans are built.",
+        "It also means we can be more honest about home work. When the office is close, people are sometimes tempted to skip the exercises and just book another visit. We would rather you do two or three movements well at home and come in when there is a reason to reassess. Our {therapeutic exercise|/therapeutic-exercise} page explains how those plans are built.",
       ],
     },
     {
@@ -75,7 +75,7 @@ export const saintLouisPark: PseoHub = {
       title: "Ramblers, stairs and snow season",
       paragraphs: [
         "Because so much of the housing stock dates to that single postwar burst, the physical layout of Saint Louis Park life is fairly consistent: split entries, basement laundry, short steep driveways, and garages that were not designed for today's vehicles. Low back and knee complaints after a weekend of carrying baskets up those stairs are common, and they are usually mechanical, not mysterious.",
-        "Winter adds a layer. Shoveling a short driveway still loads the same joints, especially if the motion is a twist-and-toss toward the street. We look at how you lift, and we will tell you if the exam suggests something other than a simple strain. If feet or gait are part of the picture, we may also talk through {custom foot orthotics|/areas-we-serve/saint-louis-park/custom-foot-orthotics}.",
+        "Winter adds a layer. Shoveling a short driveway still loads the same joints, especially if the motion is a twist-and-toss toward the street. We look at how you lift, and we will tell you if the exam suggests something other than a simple strain. If feet or gait are part of the picture, we may also talk through {custom foot orthotics|/custom-foot-orthotics}.",
       ],
     },
   ],
@@ -139,8 +139,8 @@ export const saintLouisPark: PseoHub = {
   related: {
     title: "More for Saint Louis Park",
     links: [
-      { href: "/areas-we-serve/saint-louis-park/back-pain-treatments", label: "Back pain care in Saint Louis Park", note: "The most common reason people book" },
-      { href: "/areas-we-serve/saint-louis-park/therapeutic-exercise", label: "Therapeutic exercise", note: "Home routines between visits" },
+      { href: "/back-pain-treatments", label: "Back pain care in Saint Louis Park", note: "The most common reason people book" },
+      { href: "/therapeutic-exercise", label: "Therapeutic exercise", note: "Home routines between visits" },
       { href: "/areas-we-serve/edina", label: "Edina", note: "Just over the city line" },
       { href: "/areas-we-serve/hopkins", label: "Hopkins", note: "Along Excelsior Boulevard" },
       { href: "/areas-we-serve/golden-valley", label: "Golden Valley", note: "A short run up Highway 100" },

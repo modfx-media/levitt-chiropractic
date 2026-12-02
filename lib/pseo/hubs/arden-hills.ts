@@ -74,7 +74,7 @@ export const ardenHills: PseoHub = {
       title: "An Arden Hills week is often two sits, and we need to know which one is louder",
       paragraphs: [
         "The daytime sit is usually a classroom, a corporate desk, or a conference table. The evening sit is the 694 run, sometimes with a US-10 or Snelling leg attached. We ask which of those starts the tightness, and whether a walk between buildings is helping or making the mid-back angrier. A campus-calendar week and a corporate-corridor week can look similar on a map and still need different homework.",
-        "If a shoreline walk or a creek path is clearly a shoe-and-foot problem, {custom foot orthotics|/areas-we-serve/arden-hills/custom-foot-orthotics} can enter the conversation. If it is not, we will not add that topic to fill the visit. The {exercise page|/therapeutic-exercise} is there if you want the reasoning. The plan is the chair-and-corridor pair already practiced here.",
+        "If a shoreline walk or a creek path is clearly a shoe-and-foot problem, {custom foot orthotics|/custom-foot-orthotics} can enter the conversation. If it is not, we will not add that topic to fill the visit. The {exercise page|/therapeutic-exercise} is there if you want the reasoning. The plan is the chair-and-corridor pair already practiced here.",
       ],
     },
     {
@@ -149,8 +149,8 @@ export const ardenHills: PseoHub = {
   related: {
     title: "Related Arden Hills pages",
     links: [
-      { href: "/areas-we-serve/arden-hills/custom-foot-orthotics", label: "Orthotics for Arden Hills", note: "When a campus walk or a shoreline path is loading the feet" },
-      { href: "/areas-we-serve/arden-hills/back-pain-treatments", label: "Back-pain care, Arden Hills", note: "Background on the service, not a verdict on your week" },
+      { href: "/custom-foot-orthotics", label: "Orthotics for Arden Hills", note: "When a campus walk or a shoreline path is loading the feet" },
+      { href: "/back-pain-treatments", label: "Back-pain care, Arden Hills", note: "Background on the service, not a verdict on your week" },
       { href: "/therapeutic-exercise", label: "Therapeutic exercise", note: "Why we send home a chair-and-corridor pair" },
       { href: "/new-patient-center", label: "New patient center", note: "Forms and arrival notes for a 694 trip" },
       { href: "/areas-we-serve/roseville", label: "Roseville", note: "The neighbor that shares the Northwestern campus line" },
