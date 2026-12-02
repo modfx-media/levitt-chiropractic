@@ -12,6 +12,9 @@ const officialD = (id: string, title: string, publisher: string, url: string): P
 const E = "2026-11-30";
 const officialE = (id: string, title: string, publisher: string, url: string): PseoSource => ({ id, title, publisher, url, accessed: E });
 const wikiE = (id: string, title: string, slug: string): PseoSource => ({ id, title, publisher: "Wikipedia", url: `https://en.wikipedia.org/wiki/${slug}`, accessed: E });
+const F = "2026-12-02";
+const officialF = (id: string, title: string, publisher: string, url: string): PseoSource => ({ id, title, publisher, url, accessed: F });
+const wikiF = (id: string, title: string, slug: string): PseoSource => ({ id, title, publisher: "Wikipedia", url: `https://en.wikipedia.org/wiki/${slug}`, accessed: F });
 const pubmed = (id: string, title: string, pmid: string, journal: string): PseoSource => ({ id, title, publisher: `${journal} (PubMed ${pmid})`, url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, accessed: A });
 
 /** Every source here was fetched on the accessed date while writing the hub copy. */
@@ -168,4 +171,20 @@ export const SRC = {
   wspParks: officialE("wsp-parks", "Parks & Recreation", "City of West St. Paul", "https://www.wspmn.gov/388/Parks-Recreation"),
   wspPlan: officialE("wsp-plan", "Parks System Plan", "City of West St. Paul", "https://www.wspmn.gov/986/Parks-System-Plan"),
   wspProjects: officialE("wsp-projects", "Park Improvement Plans and Projects", "City of West St. Paul", "https://www.wspmn.gov/928/Park-Improvement-Plans-and-Projects"),
+  // Batch 9 — fetched 2026-12-02, only pages that answered HTTP 200
+  deephavenHome: officialF("deephaven-home", "City of Deephaven", "City of Deephaven", "https://deephaven.gov/"),
+  deephavenHistory: officialF("deephaven-history", "History", "City of Deephaven", "https://deephaven.gov/history/"),
+  deephavenContact: officialF("deephaven-contact", "Contact Us", "City of Deephaven", "https://deephaven.gov/contact-us/"),
+  deephavenMarinas: officialF("deephaven-marinas", "City Marinas", "City of Deephaven", "https://deephaven.gov/city-marinas/"),
+  deephavenParks: officialF("deephaven-parks", "City Parks & Trails", "City of Deephaven", "https://deephaven.gov/city-parks-trails-2/"),
+  deephavenBeaches: officialF("deephaven-beaches", "Deephaven Beaches", "City of Deephaven", "https://deephaven.gov/deephaven-beaches/"),
+  deephavenAttractions: officialF("deephaven-attractions", "Other Attractions", "City of Deephaven", "https://deephaven.gov/other-attractions/"),
+  deephavenWiki: wikiF("deephaven-wiki", "Deephaven, Minnesota", "Deephaven,_Minnesota"),
+  shorewoodHome: officialF("shorewood-home", "Shorewood, MN | Official Website", "City of Shorewood", "https://www.shorewoodmn.gov/"),
+  shorewoodParks: officialF("shorewood-parks", "Parks & Recreation", "City of Shorewood", "https://www.shorewoodmn.gov/330/Parks-Recreation"),
+  shorewoodCec: officialF("shorewood-cec", "Shorewood Community & Event Center", "City of Shorewood", "https://www.shorewoodmn.gov/535/Shorewood-Community-Event-Center"),
+  shorewoodResidents: officialF("shorewood-residents", "Residents", "City of Shorewood", "https://www.shorewoodmn.gov/31/Residents"),
+  shorewoodWiki: wikiF("shorewood-wiki", "Shorewood, Minnesota", "Shorewood,_Minnesota"),
+  moundsViewWiki: wikiF("mounds-view-wiki", "Mounds View, Minnesota", "Mounds_View,_Minnesota"),
+  riceCreek: wikiF("rice-creek", "Rice Creek (Mississippi River tributary)", "Rice_Creek_(Mississippi_River_tributary)"),
 } satisfies Record<string, PseoSource>;

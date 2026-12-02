@@ -50,4 +50,8 @@ export const PSEO_HUB_CONTENT_LASTMOD: Record<string, string> = {
   "/areas-we-serve/saint-anthony": "2026-11-30",
   "/areas-we-serve/new-brighton": "2026-11-30",
   "/areas-we-serve/west-saint-paul": "2026-11-30",
+  // Batch 9 — copy written 2026-12-02
+  "/areas-we-serve/deephaven": "2026-12-02",
+  "/areas-we-serve/mounds-view": "2026-12-02",
+  "/areas-we-serve/shorewood": "2026-12-02",
 };

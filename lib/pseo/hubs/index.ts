@@ -34,6 +34,9 @@ import { newHope } from "./new-hope";
 import { saintAnthony } from "./saint-anthony";
 import { newBrighton } from "./new-brighton";
 import { westSaintPaul } from "./west-saint-paul";
+import { deephaven } from "./deephaven";
+import { moundsView } from "./mounds-view";
+import { shorewood } from "./shorewood";
 
 const HUBS: Record<string, PseoHub> = Object.fromEntries(
   [
@@ -72,6 +75,9 @@ const HUBS: Record<string, PseoHub> = Object.fromEntries(
     saintAnthony,
     newBrighton,
     westSaintPaul,
+    deephaven,
+    moundsView,
+    shorewood,
   ].map((h) => [h.slug, h]),
 );
 
