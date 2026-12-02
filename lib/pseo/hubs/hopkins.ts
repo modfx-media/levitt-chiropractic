@@ -73,7 +73,7 @@ export const hopkins: PseoHub = {
       paragraphs: [
         "A shift behind a counter loads the body differently than a day in front of a monitor. People who stand for hours usually point to the low back, the heels, or the outside of the hip, and they notice it most at the end of the week. People who sit tend to describe a neck that will not turn fully when checking a blind spot, or a dull ache between the shoulder blades. When we take your history, we ask which of those days you live most often, because the home exercises we suggest change depending on the answer.",
         "Neck pain is common among working adults. A large international task force found that roughly a quarter to nearly half of workers report neck pain in a given year, and around one in ten have their activities limited by it[^cote-2008]. Hearing that it is common will not fix it, but it does take some of the worry out of the first conversation.",
-        "For standing workers, footwear and the surface you stand on come up quickly. If the exam suggests the feet are feeding the problem, we may talk about {custom foot orthotics|/areas-we-serve/hopkins/custom-foot-orthotics}. If not, we leave them alone.",
+        "For standing workers, footwear and the surface you stand on come up quickly. If the exam suggests the feet are feeding the problem, we may talk about {custom foot orthotics|/custom-foot-orthotics}. If not, we leave them alone.",
       ],
     },
     {
@@ -142,8 +142,8 @@ export const hopkins: PseoHub = {
   related: {
     title: "Related reading for Hopkins",
     links: [
-      { href: "/areas-we-serve/hopkins/therapeutic-exercise", label: "Exercise plans for Hopkins", note: "Short routines that fit a work week" },
-      { href: "/areas-we-serve/hopkins/custom-foot-orthotics", label: "Orthotics for Hopkins", note: "For people on their feet all shift" },
+      { href: "/therapeutic-exercise", label: "Exercise plans for Hopkins", note: "Short routines that fit a work week" },
+      { href: "/custom-foot-orthotics", label: "Orthotics for Hopkins", note: "For people on their feet all shift" },
       { href: "/adjustments-and-manipulation", label: "Adjustments", note: "The three techniques used here" },
       { href: "/new-patient-center", label: "New patient center", note: "Forms and first steps" },
       { href: "/areas-we-serve/minnetonka", label: "Minnetonka", note: "Hopkins' larger neighbor" },

@@ -70,7 +70,7 @@ export const bloomington: PseoHub = {
       title: "Standing shifts, hotel days and desk weeks",
       paragraphs: [
         "Bloomington is a major hospitality and retail center as well as a place people live. Mall of America tenants alone account for 11,000 jobs, and HealthPartners, Toro and Donaldson are among the other large employers[^bloomington]. If your day is mostly standing, we spend more time on feet, hips and how you recover after a shift. If your day is a 494-corridor desk, the neck and upper back usually lead the exam.",
-        "Either way, we would rather build a short routine you will actually do than a long one you will not. Our {functional medicine|/areas-we-serve/bloomington/functional-medicine} page is there if broader health questions are part of the visit; the first appointment still starts with the mechanical exam.",
+        "Either way, we would rather build a short routine you will actually do than a long one you will not. Our {functional medicine|/functional-medicine} page is there if broader health questions are part of the visit; the first appointment still starts with the mechanical exam.",
       ],
     },
     {
@@ -140,8 +140,8 @@ export const bloomington: PseoHub = {
   related: {
     title: "More for Bloomington",
     links: [
-      { href: "/areas-we-serve/bloomington/functional-medicine", label: "Functional medicine in Bloomington", note: "When the questions go beyond one joint" },
-      { href: "/areas-we-serve/bloomington/back-pain-treatments", label: "Back pain care", note: "Desks, shifts and trail days" },
+      { href: "/functional-medicine", label: "Functional medicine in Bloomington", note: "When the questions go beyond one joint" },
+      { href: "/back-pain-treatments", label: "Back pain care", note: "Desks, shifts and trail days" },
       { href: "/areas-we-serve/richfield", label: "Richfield", note: "On Highway 100 between Bloomington and the office" },
       { href: "/areas-we-serve/edina", label: "Edina", note: "A closer neighbor on the way" },
       { href: "/contact", label: "Contact", note: "Hours and directions" },

@@ -84,7 +84,7 @@ export const fridley: PseoHub = {
       title: "Woods, wetlands and a sore hip on Monday",
       paragraphs: [
         "On July 18, 1986, a tornado spent 16 minutes inside Springbrook, destroying thousands of century-old trees. The woods grew back, and the trails are busy again[^springbrook]. A first long hike of the season, especially on roots and boardwalks, is a common reason Fridley patients call the following week.",
-        "If the soreness is easing and staying local, we can usually work with that. If discomfort is traveling, or a foot is getting weak, say so when you book, not after you have already come down 694. Our {back pain treatments|/areas-we-serve/fridley/back-pain-treatments} page is a useful place to read ahead for that kind of question.",
+        "If the soreness is easing and staying local, we can usually work with that. If discomfort is traveling, or a foot is getting weak, say so when you book, not after you have already come down 694. Our {back pain treatments|/back-pain-treatments} page is a useful place to read ahead for that kind of question.",
       ],
     },
     {
@@ -146,8 +146,8 @@ export const fridley: PseoHub = {
   related: {
     title: "More for Fridley",
     links: [
-      { href: "/areas-we-serve/fridley/back-pain-treatments", label: "Back pain care for Fridley", note: "Campus weeks and trail weekends" },
-      { href: "/areas-we-serve/fridley/functional-medicine", label: "Functional medicine", note: "When the questions are broader" },
+      { href: "/back-pain-treatments", label: "Back pain care for Fridley", note: "Campus weeks and trail weekends" },
+      { href: "/functional-medicine", label: "Functional medicine", note: "When the questions are broader" },
       { href: "/areas-we-serve/spring-lake-park", label: "Spring Lake Park", note: "A close neighbor with a slightly longer trip" },
       { href: "/areas-we-serve/columbia-heights", label: "Columbia Heights", note: "On the way toward Minneapolis" },
       { href: "/contact", label: "Contact", note: "Hours and directions" },

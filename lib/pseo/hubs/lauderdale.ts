@@ -84,7 +84,7 @@ export const lauderdale: PseoHub = {
       title: "A Lauderdale week is usually a short block plus a freeway sit",
       paragraphs: [
         "The complaint we hear most often from this city is a neck or mid-back that tightens after the westbound 94 run, or after a morning already spent folded over a laptop in a small room. Those two loads stack. We ask which one started first, and which one is louder today, because a dining-chair problem and a headrest problem do not get the same two moves to take home.",
-        "If the woods at the Lower Campus, or a walk across the Minneapolis or Saint Paul line, is clearly loading the feet or the hips, {custom foot orthotics|/areas-we-serve/lauderdale/custom-foot-orthotics} may be part of the conversation. If it is not, we leave the topic off the table. A {separate exercise write-up|/therapeutic-exercise} is available if you want the reasoning; what you actually take home is the pair already rehearsed against a doorway and a chair.",
+        "If the woods at the Lower Campus, or a walk across the Minneapolis or Saint Paul line, is clearly loading the feet or the hips, {custom foot orthotics|/custom-foot-orthotics} may be part of the conversation. If it is not, we leave the topic off the table. A {separate exercise write-up|/therapeutic-exercise} is available if you want the reasoning; what you actually take home is the pair already rehearsed against a doorway and a chair.",
       ],
     },
     {
@@ -159,8 +159,8 @@ export const lauderdale: PseoHub = {
   related: {
     title: "Related Lauderdale pages",
     links: [
-      { href: "/areas-we-serve/lauderdale/custom-foot-orthotics", label: "Orthotics for Lauderdale", note: "When a short-grid walk or the woods is loading the feet" },
-      { href: "/areas-we-serve/lauderdale/back-pain-treatments", label: "Back-pain care, Lauderdale", note: "The service write-up, not a conclusion about your case" },
+      { href: "/custom-foot-orthotics", label: "Orthotics for Lauderdale", note: "When a short-grid walk or the woods is loading the feet" },
+      { href: "/back-pain-treatments", label: "Back-pain care, Lauderdale", note: "The service write-up, not a conclusion about your case" },
       { href: "/therapeutic-exercise", label: "Therapeutic exercise", note: "The reasoning behind a two-move list" },
       { href: "/new-patient-center", label: "New patient center", note: "What to have in hand when you come off 94" },
       { href: "/areas-we-serve/falcon-heights", label: "Falcon Heights", note: "The next city east, from the same old township" },

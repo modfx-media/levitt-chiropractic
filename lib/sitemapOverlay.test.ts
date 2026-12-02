@@ -5,7 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { HIDDEN_CMS_POST_SLUGS } from "./cms/posts";
-import { acceptSitemapExtra } from "./sitemapOverlay";
+import { acceptSitemapExtra, isConsolidatedCityServicePath } from "./sitemapOverlay";
 
 const exclusions = new Set(
   [...HIDDEN_CMS_POST_SLUGS].map((slug) => `/blog/${slug}`),
@@ -70,4 +70,28 @@ test("the sitemap route does not filter extras through the hardcoded live-route 
   );
   assert.match(source, /acceptSitemapExtra/);
   assert.doesNotMatch(source, /isLivePublicPath/);
+});
+
+test("consolidated city-by-service paths stay out of the sitemap", () => {
+  assert.equal(isConsolidatedCityServicePath("/areas-we-serve/edina/cold-laser-therapy"), true);
+  assert.equal(isConsolidatedCityServicePath("/areas-we-serve/minneapolis/functional-medicine"), false);
+  assert.equal(isConsolidatedCityServicePath("/areas-we-serve/minneapolis"), false);
+  assert.equal(
+    acceptSitemapExtra("/areas-we-serve/edina/cold-laser-therapy", {
+      existing: new Set(),
+      skip: new Set(),
+      exclusions,
+      retired: false,
+    }),
+    false,
+  );
+  assert.equal(
+    acceptSitemapExtra("/areas-we-serve/minneapolis/functional-medicine", {
+      existing: new Set(),
+      skip: new Set(),
+      exclusions,
+      retired: false,
+    }),
+    true,
+  );
 });

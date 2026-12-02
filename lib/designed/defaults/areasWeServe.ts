@@ -16,7 +16,7 @@ export const areasWeServeDefaults = {
   introTitle: "Local chiropractic care, built around your community",
   introLead: "",
   introNote:
-    "Find your city below for a complete view of the chiropractic services available locally adjustments, cold laser, cryotherapy, custom orthotics, therapeutic exercise, and more.",
+    "Find your city below for the local hub. Service details live on our main service pages, with a small set of Minneapolis guides kept where search demand is documented.",
   filterAllLabel: "All",
   searchLabel: "Search cities",
   searchPlaceholder: "Search city, county or ZIP…",
@@ -27,7 +27,7 @@ export const areasWeServeDefaults = {
   servicesHeadingLead: "",
   servicesHeadingAccent: "one Saint Louis Park clinic",
   directoryEyebrow: "Complete Directory",
-  directoryTitle: "Every city, every service",
+  directoryTitle: "Communities we serve",
   directoryBody: "",
   overviewLabel: "overview",
   inCityLabel: "in",

@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/siteConfig";
 import type { ServedCity } from "@/lib/areasData";
 import { pseoServices } from "@/lib/pseoServices";
+import { cityServicePublicHref, isKeptCityService } from "@/lib/cityServiceRetention";
 import {
   cityFaqs,
   cityIntro,
@@ -252,7 +253,7 @@ export default function AreaCityPageContent({
                 viewport={{ once: true, amount: 0.15 }}
               >
                 <Link
-                  href={`/areas-we-serve/${city.slug}/${s.slug}`}
+                  href={cityServicePublicHref(city.slug, s.slug)}
                   className="group block h-full rounded-2xl border-t-4 border-[#F97316] bg-[#1E3A5F]/60 p-6 ring-1 ring-white/10 transition hover:bg-[#1E3A5F]/80 hover:ring-white/20"
                 >
                   <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-orange-300">
@@ -265,7 +266,9 @@ export default function AreaCityPageContent({
                     {s.tagline}
                   </p>
                   <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#F97316]">
-                    {s.name} in {city.name} →
+                    {isKeptCityService(city.slug, s.slug)
+                      ? `${s.name} in ${city.name} →`
+                      : `About ${s.name} →`}
                   </p>
                 </Link>
               </motion.div>

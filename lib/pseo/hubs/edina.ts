@@ -141,8 +141,8 @@ export const edina: PseoHub = {
   related: {
     title: "Pages Edina patients read next",
     links: [
-      { href: "/areas-we-serve/edina/back-pain-treatments", label: "Back pain care for Edina", note: "What the exam looks for in the lower back" },
-      { href: "/areas-we-serve/edina/custom-foot-orthotics", label: "Orthotics for Edina", note: "When feet are part of the problem" },
+      { href: "/back-pain-treatments", label: "Back pain care for Edina", note: "What the exam looks for in the lower back" },
+      { href: "/custom-foot-orthotics", label: "Orthotics for Edina", note: "When feet are part of the problem" },
       { href: "/neck-pain", label: "Neck pain", note: "Desk necks and tension headaches" },
       { href: "/new-patient-center/what-to-expect", label: "What to expect", note: "The first visit, step by step" },
       { href: "/meet-the-doctor", label: "Meet Dr. Levitt", note: "Training and background" },

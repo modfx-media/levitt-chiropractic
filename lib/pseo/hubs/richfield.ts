@@ -155,8 +155,8 @@ export const richfield: PseoHub = {
   related: {
     title: "Related pages for Richfield",
     links: [
-      { href: "/areas-we-serve/richfield/back-pain-treatments", label: "Back pain care for Richfield", note: "The exam and the plan" },
-      { href: "/areas-we-serve/richfield/degenerative-disc-disease", label: "Disc problems", note: "Worn or bulging discs" },
+      { href: "/back-pain-treatments", label: "Back pain care for Richfield", note: "The exam and the plan" },
+      { href: "/degenerative-disc-disease", label: "Disc problems", note: "Worn or bulging discs" },
       { href: "/areas-we-serve/edina", label: "Edina", note: "Richfield's neighbor across Highway 62" },
       { href: "/areas-we-serve/minneapolis", label: "Minneapolis", note: "Just across the northern city line" },
       { href: "/therapeutic-exercise", label: "Therapeutic exercise", note: "Movements we teach" },

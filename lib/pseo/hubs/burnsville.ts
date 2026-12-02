@@ -137,8 +137,8 @@ export const burnsville: PseoHub = {
   related: {
     title: "Further reading if you live in Burnsville",
     links: [
-      { href: "/areas-we-serve/burnsville/custom-foot-orthotics", label: "Orthotics for Burnsville", note: "When a standing mall or warehouse week is part of the story" },
-      { href: "/areas-we-serve/burnsville/cold-laser-therapy", label: "Cold laser, Burnsville patients", note: "Only if the exam actually supports it" },
+      { href: "/custom-foot-orthotics", label: "Orthotics for Burnsville", note: "When a standing mall or warehouse week is part of the story" },
+      { href: "/cold-laser-therapy", label: "Cold laser, Burnsville patients", note: "Only if the exam actually supports it" },
       { href: "/therapeutic-exercise", label: "Therapeutic exercise", note: "The idea behind a two-movement home list" },
       { href: "/new-patient-center", label: "New patient center", note: "Forms, parking, and timing from the bluff" },
       { href: "/areas-we-serve/eagan", label: "Eagan", note: "The next Dakota County city along the river" },

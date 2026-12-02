@@ -73,7 +73,7 @@ export const minnetonka: PseoHub = {
       title: "Why home exercise matters more from further away",
       paragraphs: [
         "When the drive is longer, what happens between visits matters more. We keep the home plan short so it actually gets done: usually two or three movements, demonstrated in the room, and checked at the next visit. If something feels wrong, you call rather than wait.",
-        "Our {therapeutic exercise|/areas-we-serve/minnetonka/therapeutic-exercise} page explains how we teach that short routine. When walking mechanics seem to be feeding the same problem, {custom foot orthotics|/areas-we-serve/minnetonka/custom-foot-orthotics} is a conversation we sometimes have in the same visit.",
+        "Our {therapeutic exercise|/therapeutic-exercise} page explains how we teach that short routine. When walking mechanics seem to be feeding the same problem, {custom foot orthotics|/custom-foot-orthotics} is a conversation we sometimes have in the same visit.",
       ],
     },
     {
@@ -135,8 +135,8 @@ export const minnetonka: PseoHub = {
   related: {
     title: "Minnetonka pages, plus Hopkins and Wayzata",
     links: [
-      { href: "/areas-we-serve/minnetonka/back-pain-treatments", label: "Back pain care for Minnetonka", note: "From docks to desks" },
-      { href: "/areas-we-serve/minnetonka/therapeutic-exercise", label: "Exercise plans", note: "Home routines between visits" },
+      { href: "/back-pain-treatments", label: "Back pain care for Minnetonka", note: "From docks to desks" },
+      { href: "/therapeutic-exercise", label: "Exercise plans", note: "Home routines between visits" },
       { href: "/areas-we-serve/hopkins", label: "Hopkins", note: "On the way to the office" },
       { href: "/areas-we-serve/wayzata", label: "Wayzata", note: "Farther along the 394 corridor" },
       { href: "/meet-the-doctor", label: "Meet Dr. Levitt", note: "Background and training" },

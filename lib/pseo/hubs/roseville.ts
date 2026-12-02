@@ -79,7 +79,7 @@ export const roseville: PseoHub = {
       title: "A small marker, and a larger point about place",
       paragraphs: [
         "A marker at the northeast corner of Cleveland Avenue and Loren Road notes that the 45th parallel crosses Roseville[^roseville]. It is a small piece of geography, but it is also a reminder that this is a distinct city with its own streets, not a generic northern suburb. We would rather write about Cleveland and Loren, Snelling and Highway 36, than use filler language that could sit on any page.",
-        "That same habit shows up in the care plan. If you already walk in Central Park, we will use that walk rather than invent a new routine you will not keep. If ice is useful after a new strain, our {cryotherapy|/areas-we-serve/roseville/cryotherapy} page explains when we use it in the office.",
+        "That same habit shows up in the care plan. If you already walk in Central Park, we will use that walk rather than invent a new routine you will not keep. If ice is useful after a new strain, our {cryotherapy|/cryotherapy} page explains when we use it in the office.",
       ],
     },
     {
@@ -87,7 +87,7 @@ export const roseville: PseoHub = {
       title: "Falcon Heights, Lauderdale and Saint Paul",
       paragraphs: [
         "{Falcon Heights|/areas-we-serve/falcon-heights} and {Lauderdale|/areas-we-serve/lauderdale} were part of the same township story, and {Saint Paul|/areas-we-serve/saint-paul} is right on the southern edge. If your daily life crosses those lines, tell us. The nine-mile figure is an average, not a promise that every Roseville driveway is the same distance from Suite 201.",
-        "For questions about a disc that has been named on an image, the {degenerative disc disease|/areas-we-serve/roseville/degenerative-disc-disease} page is a reasonable first read. It does not replace an exam, and we will say so if the findings belong somewhere else.",
+        "For questions about a disc that has been named on an image, the {degenerative disc disease|/degenerative-disc-disease} page is a reasonable first read. It does not replace an exam, and we will say so if the findings belong somewhere else.",
       ],
     },
   ],
@@ -144,8 +144,8 @@ export const roseville: PseoHub = {
   related: {
     title: "Roseville pages, and the cities that once shared Rose Township",
     links: [
-      { href: "/areas-we-serve/roseville/cryotherapy", label: "Cryotherapy in Roseville", note: "For a new, irritated strain" },
-      { href: "/areas-we-serve/roseville/degenerative-disc-disease", label: "Degenerative disc questions", note: "Read this before you assume the cause" },
+      { href: "/cryotherapy", label: "Cryotherapy in Roseville", note: "For a new, irritated strain" },
+      { href: "/degenerative-disc-disease", label: "Degenerative disc questions", note: "Read this before you assume the cause" },
       { href: "/areas-we-serve/falcon-heights", label: "Falcon Heights", note: "A closer township neighbor" },
       { href: "/areas-we-serve/saint-paul", label: "Saint Paul", note: "Along the southern edge" },
       { href: "/contact", label: "Contact", note: "Hours and directions" },

@@ -7,6 +7,7 @@ import { siteConfig } from "@/lib/siteConfig";
 import type { ServedCity } from "@/lib/areasData";
 import type { PseoService } from "@/lib/pseoServices";
 import { pseoServices } from "@/lib/pseoServices";
+import { cityServicePublicHref, isKeptCityService } from "@/lib/cityServiceRetention";
 import {
   cityServiceFaqs,
   cityServiceIntro,
@@ -16,6 +17,7 @@ import {
 import { areaServiceDefaults } from "@/lib/designed/defaults/areaService";
 import { mergeContent } from "@/lib/designed/merge";
 import { serviceExtra } from "@/lib/serviceCopyExtras";
+import { getKeptCityServiceCopy } from "@/lib/pseo/keptCityServices/copy";
 import { ServiceHero } from "@/components/services/ServiceHero";
 import { LocationStrip } from "@/components/services/LocationStrip";
 import { CtaCard } from "@/components/services/CtaCard";
@@ -38,7 +40,8 @@ type Props = {
 export default function AreaServicePageContent({ city, service, content }: Props) {
   const copy = mergeContent(areaServiceDefaults, content);
   const intro = cityServiceIntro(city, service);
-  const faqs = cityServiceFaqs(city, service);
+  const kept = getKeptCityServiceCopy(city.slug, service.slug);
+  const faqs = kept?.faqs ?? cityServiceFaqs(city, service);
   const facts = visitFacts(city);
   const extra = serviceExtra(service);
   const relatedServices = pseoServices
@@ -72,23 +75,23 @@ export default function AreaServicePageContent({ city, service, content }: Props
             viewport={{ once: true, amount: 0.3 }}
           >
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-orange-600">
-              {copy.introEyebrow || `${city.region} · ${city.county} County`}
+              {copy.introEyebrow || kept?.introEyebrow || `${city.region} · ${city.county} County`}
             </p>
             <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
-              {copy.introTitle || `${service.name} for ${city.name} residents`}
+              {copy.introTitle || kept?.introTitle || `${service.name} for ${city.name} residents`}
             </h2>
             <span
               aria-hidden
               className="mt-4 block h-1 w-16 rounded-full bg-[#F97316]"
             />
             <p className="mt-6 text-base leading-relaxed text-slate-700 sm:text-lg">
-              {copy.introLead || intro.lead}
+              {copy.introLead || kept?.introLead || intro.lead}
             </p>
             <p className="mt-4 border-l-4 border-[#F97316] pl-6 text-base leading-relaxed text-slate-700 sm:text-lg">
-              {copy.introSupport || intro.support}
+              {copy.introSupport || kept?.introSupport || intro.support}
             </p>
             <p className="mt-4 text-base leading-relaxed text-slate-700 sm:text-lg">
-              {copy.introLocal || intro.local}
+              {copy.introLocal || kept?.introLocal || intro.local}
             </p>
             <p className="mt-6 text-sm">
               <Link
@@ -135,9 +138,9 @@ export default function AreaServicePageContent({ city, service, content }: Props
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-5 md:grid-cols-3">
             {[
-              { title: copy.whoTitle, body: copy.whoBody || extra.whoItsFor },
-              { title: copy.visitRunTitle, body: copy.visitRunBody || extra.visitFlow },
-              { title: copy.notForTitle, body: copy.notForBody || extra.notFor },
+              { title: copy.whoTitle, body: copy.whoBody || kept?.whoBody || extra.whoItsFor },
+              { title: copy.visitRunTitle, body: copy.visitRunBody || kept?.visitRunBody || extra.visitFlow },
+              { title: copy.notForTitle, body: copy.notForBody || kept?.notForBody || extra.notFor },
             ].map((item) => (
               <motion.div
                 key={item.title}
@@ -252,12 +255,14 @@ export default function AreaServicePageContent({ city, service, content }: Props
             {relatedServices.map((s) => (
               <Link
                 key={s.slug}
-                href={`/areas-we-serve/${city.slug}/${s.slug}`}
+                href={cityServicePublicHref(city.slug, s.slug)}
                 className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 text-sm font-semibold text-[#0F172A] transition hover:border-[#F97316]"
               >
                 <span>
-                  {s.name}{" "}
-                  <span className="text-slate-500">in {city.name}</span>
+                  {s.name}
+                  {isKeptCityService(city.slug, s.slug) ? (
+                    <span className="text-slate-500"> in {city.name}</span>
+                  ) : null}
                 </span>
                 <span aria-hidden className="text-[#F97316]">
                   →
