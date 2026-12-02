@@ -12,6 +12,9 @@ const officialD = (id: string, title: string, publisher: string, url: string): P
 const E = "2026-11-30";
 const officialE = (id: string, title: string, publisher: string, url: string): PseoSource => ({ id, title, publisher, url, accessed: E });
 const wikiE = (id: string, title: string, slug: string): PseoSource => ({ id, title, publisher: "Wikipedia", url: `https://en.wikipedia.org/wiki/${slug}`, accessed: E });
+const F = "2026-12-02";
+const officialF = (id: string, title: string, publisher: string, url: string): PseoSource => ({ id, title, publisher, url, accessed: F });
+const wikiF = (id: string, title: string, slug: string): PseoSource => ({ id, title, publisher: "Wikipedia", url: `https://en.wikipedia.org/wiki/${slug}`, accessed: F });
 const pubmed = (id: string, title: string, pmid: string, journal: string): PseoSource => ({ id, title, publisher: `${journal} (PubMed ${pmid})`, url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, accessed: A });
 
 /** Every source here was fetched on the accessed date while writing the hub copy. */
@@ -168,4 +171,25 @@ export const SRC = {
   wspParks: officialE("wsp-parks", "Parks & Recreation", "City of West St. Paul", "https://www.wspmn.gov/388/Parks-Recreation"),
   wspPlan: officialE("wsp-plan", "Parks System Plan", "City of West St. Paul", "https://www.wspmn.gov/986/Parks-System-Plan"),
   wspProjects: officialE("wsp-projects", "Park Improvement Plans and Projects", "City of West St. Paul", "https://www.wspmn.gov/928/Park-Improvement-Plans-and-Projects"),
+  // Batch 10 — fetched 2026-12-02, only pages that answered HTTP 200
+  sspHome: officialF("ssp-home", "South St. Paul, MN - Official Website", "City of South St. Paul", "https://www.southstpaulmn.gov/"),
+  sspAbout: officialF("ssp-about", "About South St. Paul", "City of South St. Paul", "https://www.southstpaulmn.gov/968/About-South-St-Paul"),
+  sspContact: officialF("ssp-contact", "Contact", "City of South St. Paul", "https://www.southstpaulmn.gov/244/Contact"),
+  sspHours: officialF("ssp-hours", "Hours of Operation", "City of South St. Paul", "https://www.southstpaulmn.gov/1019/Hours-of-Operation"),
+  sspParks: officialF("ssp-parks", "Parks & Facilities", "City of South St. Paul", "https://www.southstpaulmn.gov/177/Parks-Facilities"),
+  sspKaposia: officialF("ssp-kaposia", "Kaposia Landing", "City of South St. Paul", "https://www.southstpaulmn.gov/398/Kaposia-Landing"),
+  sspLaunch: officialF("ssp-launch", "DNR Boat Launch", "City of South St. Paul", "https://www.southstpaulmn.gov/384/DNR-Boat-Launch"),
+  sspGrandview: officialF("ssp-grandview", "Grandview Park", "City of South St. Paul", "https://www.southstpaulmn.gov/404/Grandview-Park"),
+  sspWiki: wikiF("ssp-wiki", "South St. Paul, Minnesota", "South_St._Paul,_Minnesota"),
+  vhHome: officialF("vh-home", "Vadnais Heights, MN | Official Website", "City of Vadnais Heights", "https://www.cityvadnaisheights.com/"),
+  vhAbout: officialF("vh-about", "About Us", "City of Vadnais Heights", "https://www.cityvadnaisheights.com/532/About-Us"),
+  vhParks: officialF("vh-parks", "Parks & Recreation", "City of Vadnais Heights", "https://www.cityvadnaisheights.com/254/Parks-Recreation"),
+  vhContact: officialF("vh-contact", "Staff Directory", "City of Vadnais Heights", "https://www.cityvadnaisheights.com/Directory.aspx"),
+  vhWiki: wikiF("vh-wiki", "Vadnais Heights, Minnesota", "Vadnais_Heights,_Minnesota"),
+  nspHome: officialF("nsp-home", "North St. Paul, MN | Official Website", "City of North St. Paul", "https://www.northstpaul.org/"),
+  nspAbout: officialF("nsp-about", "About North St. Paul", "City of North St. Paul", "https://www.northstpaul.org/297/About-North-St-Paul"),
+  nspWho: officialF("nsp-who", "The City of North St. Paul", "City of North St. Paul", "https://www.northstpaul.org/1343/Who-We-Are"),
+  nspHistory: officialF("nsp-history", "History of North St. Paul", "City of North St. Paul", "https://www.northstpaul.org/298/History-of-North-St-Paul"),
+  nspParks: officialF("nsp-parks", "Our Parks", "City of North St. Paul", "https://www.northstpaul.org/1048/Our-Parks"),
+  nspWiki: wikiF("nsp-wiki", "North St. Paul, Minnesota", "North_St._Paul,_Minnesota"),
 } satisfies Record<string, PseoSource>;
