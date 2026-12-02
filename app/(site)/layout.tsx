@@ -10,6 +10,7 @@ import { SiteShellProvider } from "@/components/layout/SiteShellContext";
 import { loadSiteShell } from "@/lib/designed/loadShell";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { LeadTracking } from "@/components/seo/LeadTracking";
 import { getDisplayedGoogleReviews } from "@/lib/google-reviews";
 import { siteConfig } from "@/lib/siteConfig";
 import { localBusinessJsonLd, physicianJsonLd, websiteJsonLd } from "@/lib/jsonLd";
@@ -106,6 +107,7 @@ export default async function SiteLayout({
             })(window, document, "clarity", "script", "yj6lkqtgha");
           `}
         </Script>
+        <LeadTracking />
         <SiteShellProvider value={shell}>
           <Suspense fallback={null}>
             <ScrollToTop />
