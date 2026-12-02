@@ -30,6 +30,10 @@ export const PSEO_HUB_CONTENT_LASTMOD: Record<string, string> = {
   "/areas-we-serve/eagan": "2026-11-27",
   "/areas-we-serve/orono": "2026-11-27",
   "/areas-we-serve/burnsville": "2026-11-25",
+  // Batch 11 — copy written 2026-12-02
+  "/areas-we-serve/excelsior": "2026-12-02",
+  "/areas-we-serve/tonka-bay": "2026-12-02",
+  "/areas-we-serve/long-lake": "2026-12-02",
   // Batch 4 — copy written 2026-11-25
   "/areas-we-serve/lauderdale": "2026-11-30",
   "/areas-we-serve/columbia-heights": "2026-11-25",

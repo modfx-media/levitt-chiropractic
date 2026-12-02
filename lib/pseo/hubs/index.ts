@@ -18,6 +18,9 @@ import { maplewood } from "./maplewood";
 import { falconHeights } from "./falcon-heights";
 import { eagan } from "./eagan";
 import { orono } from "./orono";
+import { excelsior } from "./excelsior";
+import { tonkaBay } from "./tonka-bay";
+import { longLake } from "./long-lake";
 import { burnsville } from "./burnsville";
 import { lauderdale } from "./lauderdale";
 import { columbiaHeights } from "./columbia-heights";
@@ -62,6 +65,9 @@ const HUBS: Record<string, PseoHub> = Object.fromEntries(
     falconHeights,
     eagan,
     orono,
+    excelsior,
+    tonkaBay,
+    longLake,
     burnsville,
     lauderdale,
     columbiaHeights,
