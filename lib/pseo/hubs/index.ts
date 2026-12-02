@@ -1,6 +1,10 @@
 import type { PseoHub } from "../types";
 import { edina } from "./edina";
 import { hopkins } from "./hopkins";
+import { mendotaHeights } from "./mendota-heights";
+import { minnetonkaBeach } from "./minnetonka-beach";
+import { northOaks } from "./north-oaks";
+import { osseo } from "./osseo";
 import { goldenValley } from "./golden-valley";
 import { minneapolis } from "./minneapolis";
 import { richfield } from "./richfield";
@@ -48,6 +52,10 @@ const HUBS: Record<string, PseoHub> = Object.fromEntries(
   [
     edina,
     hopkins,
+    mendotaHeights,
+    minnetonkaBeach,
+    northOaks,
+    osseo,
     goldenValley,
     minneapolis,
     richfield,

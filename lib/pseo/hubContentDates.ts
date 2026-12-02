@@ -38,6 +38,11 @@ export const PSEO_HUB_CONTENT_LASTMOD: Record<string, string> = {
   "/areas-we-serve/lauderdale": "2026-11-30",
   "/areas-we-serve/columbia-heights": "2026-11-25",
   "/areas-we-serve/arden-hills": "2026-11-25",
+  // Batch 12 — copy written 2026-12-02
+  "/areas-we-serve/mendota-heights": "2026-12-02",
+  "/areas-we-serve/minnetonka-beach": "2026-12-02",
+  "/areas-we-serve/north-oaks": "2026-12-02",
+  "/areas-we-serve/osseo": "2026-12-02",
   // Batch 5 — copy written 2026-11-26
   "/areas-we-serve/shoreview": "2026-11-26",
   "/areas-we-serve/savage": "2026-11-26",
