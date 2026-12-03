@@ -1,6 +1,10 @@
 import type { PseoHub } from "../types";
 import { edina } from "./edina";
 import { hopkins } from "./hopkins";
+import { mendotaHeights } from "./mendota-heights";
+import { minnetonkaBeach } from "./minnetonka-beach";
+import { northOaks } from "./north-oaks";
+import { osseo } from "./osseo";
 import { goldenValley } from "./golden-valley";
 import { minneapolis } from "./minneapolis";
 import { richfield } from "./richfield";
@@ -18,6 +22,9 @@ import { maplewood } from "./maplewood";
 import { falconHeights } from "./falcon-heights";
 import { eagan } from "./eagan";
 import { orono } from "./orono";
+import { excelsior } from "./excelsior";
+import { tonkaBay } from "./tonka-bay";
+import { longLake } from "./long-lake";
 import { burnsville } from "./burnsville";
 import { lauderdale } from "./lauderdale";
 import { columbiaHeights } from "./columbia-heights";
@@ -45,6 +52,10 @@ const HUBS: Record<string, PseoHub> = Object.fromEntries(
   [
     edina,
     hopkins,
+    mendotaHeights,
+    minnetonkaBeach,
+    northOaks,
+    osseo,
     goldenValley,
     minneapolis,
     richfield,
@@ -62,6 +73,9 @@ const HUBS: Record<string, PseoHub> = Object.fromEntries(
     falconHeights,
     eagan,
     orono,
+    excelsior,
+    tonkaBay,
+    longLake,
     burnsville,
     lauderdale,
     columbiaHeights,
