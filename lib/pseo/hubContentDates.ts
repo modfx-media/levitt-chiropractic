@@ -30,10 +30,19 @@ export const PSEO_HUB_CONTENT_LASTMOD: Record<string, string> = {
   "/areas-we-serve/eagan": "2026-11-27",
   "/areas-we-serve/orono": "2026-11-27",
   "/areas-we-serve/burnsville": "2026-11-25",
+  // Batch 11 — copy written 2026-12-02
+  "/areas-we-serve/excelsior": "2026-12-02",
+  "/areas-we-serve/tonka-bay": "2026-12-02",
+  "/areas-we-serve/long-lake": "2026-12-02",
   // Batch 4 — copy written 2026-11-25
   "/areas-we-serve/lauderdale": "2026-11-30",
   "/areas-we-serve/columbia-heights": "2026-11-25",
   "/areas-we-serve/arden-hills": "2026-11-25",
+  // Batch 12 — copy written 2026-12-02
+  "/areas-we-serve/mendota-heights": "2026-12-02",
+  "/areas-we-serve/minnetonka-beach": "2026-12-02",
+  "/areas-we-serve/north-oaks": "2026-12-02",
+  "/areas-we-serve/osseo": "2026-12-02",
   // Batch 5 — copy written 2026-11-26
   "/areas-we-serve/shoreview": "2026-11-26",
   "/areas-we-serve/savage": "2026-11-26",
@@ -50,4 +59,12 @@ export const PSEO_HUB_CONTENT_LASTMOD: Record<string, string> = {
   "/areas-we-serve/saint-anthony": "2026-11-30",
   "/areas-we-serve/new-brighton": "2026-11-30",
   "/areas-we-serve/west-saint-paul": "2026-11-30",
+  // Batch 9 — copy written 2026-12-02
+  "/areas-we-serve/deephaven": "2026-12-02",
+  "/areas-we-serve/mounds-view": "2026-12-02",
+  "/areas-we-serve/shorewood": "2026-12-02",
+  // Batch 10 — copy written 2026-12-02
+  "/areas-we-serve/south-saint-paul": "2026-12-02",
+  "/areas-we-serve/vadnais-heights": "2026-12-02",
+  "/areas-we-serve/north-saint-paul": "2026-12-02",
 };

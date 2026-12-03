@@ -139,8 +139,8 @@ export const robbinsdale: PseoHub = {
   related: {
     title: "Related pages for Robbinsdale",
     links: [
-      { href: "/areas-we-serve/robbinsdale/adjustments-and-manipulation", label: "Adjustments for Robbinsdale", note: "Including gentle options" },
-      { href: "/areas-we-serve/robbinsdale/common-chiropractic-conditions", label: "Common conditions", note: "What we see most" },
+      { href: "/adjustments-and-manipulation", label: "Adjustments for Robbinsdale", note: "Including gentle options" },
+      { href: "/common-chiropractic-conditions", label: "Common conditions", note: "What we see most" },
       { href: "/areas-we-serve/golden-valley", label: "Golden Valley", note: "On the way down Highway 100" },
       { href: "/areas-we-serve/saint-louis-park", label: "Saint Louis Park", note: "The city where the office sits" },
       { href: "/new-patient-center/what-to-expect", label: "What to expect", note: "Your first visit" },

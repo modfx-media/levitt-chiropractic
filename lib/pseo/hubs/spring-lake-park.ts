@@ -79,7 +79,7 @@ export const springLakePark: PseoHub = {
       title: "Fewer visits, more specific homework",
       paragraphs: [
         "For Spring Lake Park patients we try to avoid a tight early schedule. The first visit should answer whether this office is a good fit. If it is, the next visits are spaced with the freeway in mind, and the home routine is short enough to be realistic: two or three movements, practiced in the room.",
-        "If broader health questions are part of why you are coming, our {functional medicine|/areas-we-serve/spring-lake-park/functional-medicine} page is the place to start reading. It does not replace the mechanical exam.",
+        "If broader health questions are part of why you are coming, our {functional medicine|/functional-medicine} page is the place to start reading. It does not replace the mechanical exam.",
       ],
     },
     {
@@ -149,8 +149,8 @@ export const springLakePark: PseoHub = {
   related: {
     title: "Spring Lake Park pages, and the Fridley border we already share",
     links: [
-      { href: "/areas-we-serve/spring-lake-park/functional-medicine", label: "Functional medicine", note: "When the questions go beyond one joint" },
-      { href: "/areas-we-serve/spring-lake-park/back-pain-treatments", label: "Back pain care", note: "A first place to read before you book" },
+      { href: "/functional-medicine", label: "Functional medicine", note: "When the questions go beyond one joint" },
+      { href: "/back-pain-treatments", label: "Back pain care", note: "A first place to read before you book" },
       { href: "/areas-we-serve/fridley", label: "Fridley", note: "The city we share University Avenue and Osborne Road with" },
       { href: "/areas-we-serve/mounds-view", label: "Mounds View", note: "Another nearby city inside the same range" },
       { href: "/contact", label: "Contact", note: "Hours and directions" },

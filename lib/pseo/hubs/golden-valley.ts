@@ -138,8 +138,8 @@ export const goldenValley: PseoHub = {
   related: {
     title: "More for Golden Valley",
     links: [
-      { href: "/areas-we-serve/golden-valley/cold-laser-therapy", label: "Cold laser for Golden Valley", note: "How the light is used after the exam" },
-      { href: "/areas-we-serve/golden-valley/cryotherapy", label: "Targeted cold", note: "For new, irritated strains" },
+      { href: "/cold-laser-therapy", label: "Cold laser for Golden Valley", note: "How the light is used after the exam" },
+      { href: "/cryotherapy", label: "Targeted cold", note: "For new, irritated strains" },
       { href: "/areas-we-serve/robbinsdale", label: "Robbinsdale", note: "Up Highway 100 from Golden Valley" },
       { href: "/areas-we-serve/minneapolis", label: "Minneapolis", note: "Sharing Wirth Park with Golden Valley" },
       { href: "/areas-we-serve/saint-louis-park", label: "Saint Louis Park", note: "Four miles down Highway 100" },

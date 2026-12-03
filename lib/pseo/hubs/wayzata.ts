@@ -79,7 +79,7 @@ export const wayzata: PseoHub = {
       title: "Docks, trails and a stiff neck from the same household",
       paragraphs: [
         "Wayzata Beach and the Dakota Rail Regional Trail are the two outdoor names we hear most[^wayzata]. Hauling gear, getting in and out of a boat, or taking a first long ride of the season are ordinary ways a low back or a shoulder starts to complain. None of that is exotic, and it does not require a dramatic story to be worth an exam.",
-        "Lumbar tightness that flared after a walk on the lake street, or after a long sit on 394, is a common reason for a Wayzata visit. The {back pain treatments|/areas-we-serve/wayzata/back-pain-treatments} page outlines our usual starting point. In the room, the first appointment remains an exam; if the findings lean toward a slower course, or to another kind of care, we will say so before you book another trip down 394.",
+        "Lumbar tightness that flared after a walk on the lake street, or after a long sit on 394, is a common reason for a Wayzata visit. The {back pain treatments|/back-pain-treatments} page outlines our usual starting point. In the room, the first appointment remains an exam; if the findings lean toward a slower course, or to another kind of care, we will say so before you book another trip down 394.",
       ],
     },
     {
@@ -150,7 +150,7 @@ export const wayzata: PseoHub = {
   related: {
     title: "Wayzata pages, plus Minnetonka, Orono, and Plymouth",
     links: [
-      { href: "/areas-we-serve/wayzata/back-pain-treatments", label: "Back pain care for Wayzata", note: "Desks, docks and the trail" },
+      { href: "/back-pain-treatments", label: "Back pain care for Wayzata", note: "Desks, docks and the trail" },
       { href: "/areas-we-serve/minnetonka", label: "Minnetonka", note: "On I-394 between Wayzata and the office" },
       { href: "/areas-we-serve/orono", label: "Orono", note: "A lake neighbor" },
       { href: "/areas-we-serve/plymouth", label: "Plymouth", note: "Another nearby starting point" },

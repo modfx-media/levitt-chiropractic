@@ -136,8 +136,8 @@ export const minneapolis: PseoHub = {
     title: "Next steps from Minneapolis",
     links: [
       { href: "/neck-pain", label: "Neck pain", note: "Desk necks and commuter necks" },
-      { href: "/areas-we-serve/minneapolis/adjustments-and-manipulation", label: "Adjustments for Minneapolis", note: "How the technique is chosen" },
-      { href: "/areas-we-serve/minneapolis/therapeutic-exercise", label: "Home exercise", note: "Routines that fit an apartment" },
+      { href: "/adjustments-and-manipulation", label: "Adjustments for Minneapolis", note: "How the technique is chosen" },
+      { href: "/therapeutic-exercise", label: "Home exercise", note: "Routines that fit an apartment" },
       { href: "/areas-we-serve/golden-valley", label: "Golden Valley", note: "Sharing Wirth Park with the city" },
       { href: "/areas-we-serve/richfield", label: "Richfield", note: "Just south of the city line" },
     ],

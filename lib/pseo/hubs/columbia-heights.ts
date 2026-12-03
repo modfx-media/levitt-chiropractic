@@ -74,7 +74,7 @@ export const columbiaHeights: PseoHub = {
       title: "A Columbia Heights week often has two speeds, and they do not share a plan",
       paragraphs: [
         "The weekday complaint is often tired feet, hips, and a low back after hours standing on Central, or a stiff neck after a 65 or 47 sit into a desk. The weekend complaint is often a hip or low back after a Sullivan loop or time on the Stinson rise. We ask which one is the main story this month. A standing-shift plan and a lake-loop plan are not interchangeable, and we will not send you home with both if only one is actually in the week.",
-        "If the lake mileage is plainly a shoe-and-foot problem, {custom foot orthotics|/areas-we-serve/columbia-heights/custom-foot-orthotics} can enter the conversation. If it is not, we leave that subject alone. The {exercise page|/therapeutic-exercise} explains why we keep the home list short. What you actually take with you is the two movements already done here.",
+        "If the lake mileage is plainly a shoe-and-foot problem, {custom foot orthotics|/custom-foot-orthotics} can enter the conversation. If it is not, we leave that subject alone. The {exercise page|/therapeutic-exercise} explains why we keep the home list short. What you actually take with you is the two movements already done here.",
       ],
     },
     {
@@ -149,8 +149,8 @@ export const columbiaHeights: PseoHub = {
   related: {
     title: "Related Columbia Heights pages",
     links: [
-      { href: "/areas-we-serve/columbia-heights/custom-foot-orthotics", label: "Orthotics for Columbia Heights", note: "When a lake loop or a standing shift is loading the feet" },
-      { href: "/areas-we-serve/columbia-heights/back-pain-treatments", label: "Back-pain care, Columbia Heights", note: "The service write-up, not a conclusion about your case" },
+      { href: "/custom-foot-orthotics", label: "Orthotics for Columbia Heights", note: "When a lake loop or a standing shift is loading the feet" },
+      { href: "/back-pain-treatments", label: "Back-pain care, Columbia Heights", note: "The service write-up, not a conclusion about your case" },
       { href: "/therapeutic-exercise", label: "Therapeutic exercise", note: "The reasoning behind keeping the home list short" },
       { href: "/new-patient-center", label: "New patient center", note: "What to have in hand when you come off 65 or 47" },
       { href: "/areas-we-serve/fridley", label: "Fridley", note: "The neighbor to the north and west" },

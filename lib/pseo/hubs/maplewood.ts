@@ -79,7 +79,7 @@ export const maplewood: PseoHub = {
       title: "Why the “L” changes the appointment time",
       paragraphs: [
         "Saint Paul's annexations are the reason Maplewood has its unusual outline[^maplewood]. The southern leg is long and narrow, and it does not behave like the Highway 36 side of town. If you guess at a 13-mile average and pick a late-afternoon slot, you can spend more of the visit in traffic than in the exam room. A mid-morning slot is usually kinder than a late-afternoon one.",
-        "For walking-mechanics questions after long campus days, our {custom foot orthotics|/areas-we-serve/maplewood/custom-foot-orthotics} page is a useful place to start. If targeted cold is more relevant, see {ice-pack cryotherapy|/areas-we-serve/maplewood/ice-pack-cryotherapy}.",
+        "For walking-mechanics questions after long campus days, our {custom foot orthotics|/custom-foot-orthotics} page is a useful place to start. If targeted cold is more relevant, see {ice-pack cryotherapy|/ice-pack-cryotherapy}.",
       ],
     },
     {
@@ -141,8 +141,8 @@ export const maplewood: PseoHub = {
   related: {
     title: "Maplewood pages, plus Saint Paul and North Saint Paul",
     links: [
-      { href: "/areas-we-serve/maplewood/custom-foot-orthotics", label: "Custom foot orthotics", note: "When campus days show up in the feet" },
-      { href: "/areas-we-serve/maplewood/ice-pack-cryotherapy", label: "Ice-pack cryotherapy", note: "Simple cold, used carefully" },
+      { href: "/custom-foot-orthotics", label: "Custom foot orthotics", note: "When campus days show up in the feet" },
+      { href: "/ice-pack-cryotherapy", label: "Ice-pack cryotherapy", note: "Simple cold, used carefully" },
       { href: "/areas-we-serve/saint-paul", label: "Saint Paul", note: "The city that shaped Maplewood's outline" },
       { href: "/areas-we-serve/north-saint-paul", label: "North Saint Paul", note: "A closer Ramsey County neighbor" },
       { href: "/contact", label: "Contact", note: "Hours and directions" },

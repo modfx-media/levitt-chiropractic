@@ -79,7 +79,7 @@ export const saintPaul: PseoHub = {
       title: "Two patterns we see from Saint Paul",
       paragraphs: [
         "Many Saint Paul patients spend weekdays at a desk in a state office, a downtown firm or a campus, then spend weekends walking, cycling or working on a house with stairs. Weekdays tend to land in the neck and the mid-back, right between the scapulae. Weekends tend to land lower, in the lumbar spine and the hips.",
-        "We try to address both in one plan, rather than pretending they are separate problems. If a regular park walk leaves the feet complaining as well, {custom foot orthotics|/areas-we-serve/saint-paul/custom-foot-orthotics} is a conversation we can have in the same visit. The {cryotherapy|/areas-we-serve/saint-paul/cryotherapy} page explains when targeted cold is useful for a new, irritated strain.",
+        "We try to address both in one plan, rather than pretending they are separate problems. If a regular park walk leaves the feet complaining as well, {custom foot orthotics|/custom-foot-orthotics} is a conversation we can have in the same visit. The {cryotherapy|/cryotherapy} page explains when targeted cold is useful for a new, irritated strain.",
       ],
     },
     {
@@ -141,8 +141,8 @@ export const saintPaul: PseoHub = {
   related: {
     title: "Pages and neighboring cities for a Saint Paul visit",
     links: [
-      { href: "/areas-we-serve/saint-paul/cryotherapy", label: "Cryotherapy for Saint Paul", note: "When a new strain is still irritated" },
-      { href: "/areas-we-serve/saint-paul/back-pain-treatments", label: "Back pain care", note: "Desks, weekends and the drive" },
+      { href: "/cryotherapy", label: "Cryotherapy for Saint Paul", note: "When a new strain is still irritated" },
+      { href: "/back-pain-treatments", label: "Back pain care", note: "Desks, weekends and the drive" },
       { href: "/areas-we-serve/roseville", label: "Roseville", note: "Along the northern edge of Saint Paul" },
       { href: "/areas-we-serve/maplewood", label: "Maplewood", note: "Another Ramsey County trip" },
       { href: "/areas-we-serve/minneapolis", label: "Minneapolis", note: "On the way along 94" },
