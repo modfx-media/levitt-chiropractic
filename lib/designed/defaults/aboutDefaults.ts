@@ -12,7 +12,7 @@ export const aboutDefaults = {
     eyebrow: "Welcome to Our Practice",
     heading: "Personal, hands-on chiropractic care",
     bodyBefore:
-      "Welcome to Levitt Chiropractic Center. Below you’ll find the practical things you need to know about our practice               appointments, payment, and the conditions we treat. Have questions we don’t cover here? ",
+      "Welcome to Levitt Chiropractic Center. Dr. Alan G. Levitt is a Saint Louis Park native and a 1986 graduate of Northwestern College of Chiropractic. He has been in private practice since 1987 and has seen patients at 6200 Excelsior Blvd, Suite 201 since 1999. Below you’ll find the practical things you need to know about our practice               appointments, payment, and the conditions we treat. Have questions we don’t cover here? ",
     contactLabel: "Contact us",
     contactHref: "/contact",
     bodyAfter: ".",

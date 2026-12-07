@@ -3,7 +3,9 @@ import test from "node:test";
 
 import {
   breadcrumbJsonLd,
+  doctorProfilePageJsonLd,
   localBusinessJsonLd,
+  pageTypeJsonLd,
   physicianJsonLd,
 } from "./jsonLd";
 
@@ -74,4 +76,48 @@ test("breadcrumbJsonLd never emits an empty or unnamed item", () => {
   }
   assert.equal(data.itemListElement[1].name, "Services");
   assert.equal(data.itemListElement[2].name, "Areas We Serve");
+});
+
+test("doctorProfilePageJsonLd is a ProfilePage about the real physician only", () => {
+  const page = doctorProfilePageJsonLd("Test description.");
+  assert.equal(page["@type"], "ProfilePage");
+  assert.equal(page.url, "https://www.levittchiropracticcenter.com/meet-the-doctor");
+  const entity = page.mainEntity as Record<string, unknown>;
+  assert.equal(entity["@type"], "Physician");
+  assert.equal(entity["@id"], physicianJsonLd()["@id"]);
+  assert.equal(entity.name, "Dr. Alan G. Levitt, DC");
+  assert.deepEqual(entity.identifier, {
+    "@type": "PropertyValue",
+    propertyID: "NPI",
+    value: "1174615256",
+  });
+  assert.ok((entity.knowsAbout as string[]).includes("Applied Kinesiology"));
+  const asJson = JSON.stringify(page);
+  for (const banned of ["AggregateRating", "Review", "licenseNumber", "memberOf"]) {
+    assert.equal(asJson.includes(banned), false, banned);
+  }
+});
+
+test("physician sameAs lists only real, https profile URLs", () => {
+  const sameAs = physicianJsonLd().sameAs as string[];
+  assert.deepEqual(sameAs, [
+    "https://www.healthgrades.com/providers/alan-levitt-yqlvk",
+    "https://npiregistry.cms.hhs.gov/provider-view/1174615256",
+    "https://doctor.webmd.com/doctor/alan-levitt-bf5a88de-f111-492c-a53c-752aff2e1f34-overview",
+  ]);
+  for (const url of sameAs) assert.match(url, /^https:\/\//);
+});
+
+test("pageTypeJsonLd emits About and Contact pages that point at the business", () => {
+  for (const [type, path] of [
+    ["AboutPage", "/about"],
+    ["ContactPage", "/contact"],
+  ] as const) {
+    const page = pageTypeJsonLd({ type, path, name: "Name", description: "Desc." });
+    assert.equal(page["@context"], "https://schema.org");
+    assert.equal(page["@type"], type);
+    assert.equal(page.url, `https://www.levittchiropracticcenter.com${path}`);
+    assert.deepEqual(page.about, { "@id": "https://www.levittchiropracticcenter.com/#chiropractor" });
+    assert.equal("aggregateRating" in page, false);
+  }
 });

@@ -6,8 +6,6 @@ import { loadPageContent } from "@/lib/designed/loadPage";
 import { withCMSMeta } from "@/lib/cms/generateMeta";
 import { getServedCities } from "@/lib/areasData";
 import AreasWeServeContent from "@/components/areas/AreasWeServeContent";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/jsonLd";
 
 export const revalidate = 3600;
 
@@ -28,15 +26,6 @@ export default async function Page() {
   return (
     <CMSRoute path="/areas-we-serve">
       <>
-        <JsonLd
-          id="ld-areas-crumbs"
-          data={breadcrumbJsonLd({
-            items: [
-              { name: "Home", url: "/" },
-              { name: "Areas We Serve", url: "/areas-we-serve" },
-            ],
-          })}
-        />
         <AreasWeServeContent content={content} cities={getServedCities()}  />
       </>
     </CMSRoute>

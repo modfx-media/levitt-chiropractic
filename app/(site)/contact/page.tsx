@@ -6,7 +6,7 @@ import { loadPageContent } from "@/lib/designed/loadPage";
 import { withCMSMeta } from "@/lib/cms/generateMeta";
 import ContactContent from "@/components/contact/ContactContent";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbJsonLd } from "@/lib/jsonLd";
+import { pageTypeJsonLd } from "@/lib/jsonLd";
 
 const fallbackMeta: Metadata = generateMeta({
   title: "Contact Us",
@@ -25,12 +25,13 @@ export default async function Page() {
     <CMSRoute path="/contact">
       <>
         <JsonLd
-          id="ld-contact-crumbs"
-          data={breadcrumbJsonLd({
-            items: [
-              { name: "Home", url: "/" },
-              { name: "Contact", url: "/contact" },
-            ],
+          id="ld-contact-page"
+          data={pageTypeJsonLd({
+            type: "ContactPage",
+            path: "/contact",
+            name: "Contact Levitt Chiropractic Center",
+            description:
+              "Phone, address, office hours and directions for Levitt Chiropractic Center in Saint Louis Park, MN.",
           })}
         />
         <ContactContent content={content}  />

@@ -19,9 +19,9 @@ export const meetTheDoctorDefaults = {
   doctorStory: {
     eyebrow: "His Story",
     heading: "Born and raised in Saint Louis Park",
-    lead: "Dr. Levitt was born and raised in Saint Louis Park, Minnesota. He attended local public schools including Saint Louis Park High School. In 1981 he attended the University of Minnesota fulfilling his requirements to attend Chiropractic School. In December 1986 he graduated from Northwestern College of Chiropractic in Bloomington, Minnesota.",
+    lead: "Dr. Levitt was born and raised in Saint Louis Park, Minnesota. He attended local public schools including Saint Louis Park High School. In 1981 he attended the University of Minnesota fulfilling his requirements to attend Chiropractic School. In December 1986 he earned his Doctor of Chiropractic degree from Northwestern College of Chiropractic in Bloomington, Minnesota, now called Northwestern Health Sciences University.",
     emphasis:
-      "Dr. Levitt has been in private practice since 1987 in the Saint Louis Park area. He still loves going to work daily to help improve the quality of life of his patients and is always looking to help others on their health journey.",
+      "Dr. Levitt has been in private practice since 1987 in the Saint Louis Park area, and has seen patients at 6200 Excelsior Blvd, Suite 201 since 1999. He is a licensed Minnesota chiropractor, and his national provider number (NPI) is 1174615256 in the federal NPPES registry. He still loves going to work daily to help improve the quality of life of his patients and is always looking to help others on their health journey.",
   },
   education: {
     eyebrow: "Education & Experience",
@@ -36,7 +36,7 @@ export const meetTheDoctorDefaults = {
     eyebrow: "His Unique Approach",
     heading: "The nervous system is the starting point",
     lead: "Dr. Levitt uses a comprehensive approach to patient care. He believes the nervous system plays a critical role in overall health and wellness, and works to optimize it through a unique combination of techniques.",
-    body: "By using these techniques together, Dr. Levitt is able to identify areas of dysfunction in the nervous system and create individualized treatment plans that address each patient’s specific needs.",
+    body: "By using these techniques together, Dr. Levitt is able to identify areas of dysfunction in the nervous system and create individualized treatment plans that address each patient’s specific needs. A first visit includes your history and a hands-on exam, and when the exam supports it he adds cold laser therapy, therapeutic exercise, or custom orthotics to adjustments.",
     techniques: [
       "Applied Kinesiology",
       "Koren Specific Technique",

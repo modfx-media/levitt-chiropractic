@@ -198,22 +198,24 @@ export function visitFacts(city: ServedCity): Array<{ label: string; value: stri
   ];
 }
 
+/** Search snippets cut off near 160 characters, so stay under it. */
+export const META_DESCRIPTION_MAX = 158;
+
 export function cityMetaDescription(city: ServedCity): string {
-  const fact = localFact(city);
   if (city.distanceMi === 0) {
-    return `Chiropractor in Saint Louis Park at ${siteConfig.address.full}. Adjustments, laser, and orthotics with Dr. Alan Levitt since 1999. Call ${siteConfig.phone}.`;
+    return `Chiropractor in Saint Louis Park, MN: Dr. Alan Levitt at ${siteConfig.address.street}. Adjustments, cold laser, and orthotics. Call ${siteConfig.phone}.`;
   }
-  return `${city.name} chiropractic care at ${siteConfig.address.full} — about ${driveMinutes(city)} min. ${serviceClip(fact.typical)} Call ${siteConfig.phone}.`;
+  const lead = `${city.name} chiropractor Dr. Alan Levitt: ${siteConfig.address.street}, Saint Louis Park, about ${driveMinutes(city)} min away.`;
+  const call = `Call ${siteConfig.phone}.`;
+  const services = "Adjustments, laser, orthotics.";
+  const full = `${lead} ${services} ${call}`;
+  // Add the services line only when the whole description still fits.
+  return full.length <= META_DESCRIPTION_MAX ? full : `${lead} ${call}`;
 }
 
 export function cityServiceMetaDescription(city: ServedCity, service: PseoService): string {
   const mins = city.distanceMi === 0 ? "in Saint Louis Park" : `~${driveMinutes(city)} min from ${city.name}`;
   return `${service.name} ${mins}. ${service.tagline} Call ${siteConfig.phone}.`;
-}
-
-function serviceClip(text: string): string {
-  const sentence = text.split(/(?<=\.)\s/)[0] ?? text;
-  return sentence.length > 140 ? `${sentence.slice(0, 137)}…` : sentence;
 }
 
 function formatList(items: string[]): string {
