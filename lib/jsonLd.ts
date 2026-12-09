@@ -1,3 +1,4 @@
+import { meetTheDoctorDefaults } from "./designed/defaults/meetTheDoctorDefaults";
 import type { GoogleReview, GoogleReviewsMeta } from "./reviews";
 import { siteConfig } from "./siteConfig";
 
@@ -411,6 +412,64 @@ export function physicianJsonLd() {
         name: "Northwestern College of Chiropractic",
       },
     },
-    sameAs: [siteConfig.healthgradesUrl],
+    sameAs: [
+      siteConfig.healthgradesUrl,
+      siteConfig.npiRegistryUrl,
+      siteConfig.webmdUrl,
+    ],
   };
+}
+
+type PageType = "AboutPage" | "ContactPage" | "ProfilePage";
+
+/**
+ * Page-level WebPage subtype for a page whose visible content matches it.
+ * `about` always points at the real business entity. No ratings, no reviews.
+ */
+export function pageTypeJsonLd(input: {
+  type: PageType;
+  path: string;
+  name: string;
+  description: string;
+  mainEntity?: Record<string, unknown>;
+}) {
+  const url = absUrl(input.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": input.type,
+    "@id": `${url}#webpage`,
+    url,
+    name: input.name,
+    description: input.description,
+    inLanguage: "en-US",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": BUSINESS_ID },
+    ...(input.mainEntity ? { mainEntity: input.mainEntity } : {}),
+  };
+}
+
+/**
+ * /meet-the-doctor only. Every property below is stated in the visible copy
+ * of that page: the degree and school, the 1986 graduation, the 1987 start of
+ * practice, the techniques he lists, and his NPI. The sitewide physician block
+ * keeps the same @id, so search engines merge the two.
+ */
+export function doctorProfilePageJsonLd(description: string) {
+  const { "@context": _context, ...physician } = physicianJsonLd();
+  void _context;
+  return pageTypeJsonLd({
+    type: "ProfilePage",
+    path: "/meet-the-doctor",
+    name: "Meet Dr. Alan G. Levitt, DC",
+    description,
+    mainEntity: {
+      ...physician,
+      identifier: {
+        "@type": "PropertyValue",
+        propertyID: "NPI",
+        value: siteConfig.npi,
+      },
+      knowsAbout: [...meetTheDoctorDefaults.approach.techniques],
+    },
+  });
 }

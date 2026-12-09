@@ -29,6 +29,11 @@ export const siteConfig = {
   mapsDirectionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=6200+Excelsior+Blvd+%23201,+Saint+Louis+Park,+MN+55416",
   healthgradesUrl: "https://www.healthgrades.com/providers/alan-levitt-yqlvk",
+  /** Public NPPES record for Dr. Levitt (NPI-1, taxonomy Chiropractor, MN). */
+  npi: "1174615256",
+  npiRegistryUrl: "https://npiregistry.cms.hhs.gov/provider-view/1174615256",
+  webmdUrl:
+    "https://doctor.webmd.com/doctor/alan-levitt-bf5a88de-f111-492c-a53c-752aff2e1f34-overview",
   googleRating: { value: 5, count: 29, best: 5 },
   foundingDate: "1999",
   physician: {

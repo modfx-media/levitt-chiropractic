@@ -4,6 +4,8 @@ import { CMSRoute } from "@/components/cms/CMSRoute";
 import { loadPageContent } from "@/lib/designed/loadPage";
 import { withCMSMeta } from "@/lib/cms/generateMeta";
 import MeetTheDoctorContent from "@/components/about/MeetTheDoctorContent";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { doctorProfilePageJsonLd } from "@/lib/jsonLd";
 
 const fallbackMeta: Metadata = generateMeta({
   title: "Meet Dr. Alan G. Levitt, DC",
@@ -20,7 +22,15 @@ export default async function Page() {
   const content = await loadPageContent("/meet-the-doctor");
   return (
     <CMSRoute path="/meet-the-doctor">
-      <MeetTheDoctorContent content={content}  />
+      <>
+        <JsonLd
+          id="ld-doctor-profile"
+          data={doctorProfilePageJsonLd(
+            "Dr. Alan G. Levitt, DC: Saint Louis Park native, Northwestern College of Chiropractic graduate (December 1986), in private practice since 1987.",
+          )}
+        />
+        <MeetTheDoctorContent content={content}  />
+      </>
     </CMSRoute>
   );
 }
