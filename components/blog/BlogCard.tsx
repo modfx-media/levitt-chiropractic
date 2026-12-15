@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 
-import { formatPostDate, type BlogPost } from "@/lib/blog";
+import type { BlogPost } from "@/lib/blog";
 import { isRemoteImage } from "@/lib/cms/mediaUrl";
 
 type BlogCardProps = {
@@ -61,8 +61,6 @@ export function BlogCard({ post, index = 0, feature = false }: BlogCardProps) {
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-          <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
-          <span aria-hidden className="mx-2 text-slate-300">·</span>
           <span>{post.readingMinutes} min read</span>
         </div>
         <h3

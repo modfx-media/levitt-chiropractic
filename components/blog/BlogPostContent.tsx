@@ -11,7 +11,7 @@ import {
   blogPostingJsonLd,
   faqPageJsonLd,
 } from "@/lib/jsonLd";
-import { formatPostDate, type BlogBlock, type BlogPost, type InlineSpan } from "@/lib/blog";
+import type { BlogBlock, BlogPost, InlineSpan } from "@/lib/blog";
 import { isRemoteImage } from "@/lib/cms/mediaUrl";
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -329,10 +329,6 @@ export function BlogPostContent({ post, related, schemaPost }: BlogPostContentPr
               viewport={{ once: true, amount: 0.15 }}
               className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500"
             >
-              <time dateTime={post.publishedAt}>
-                {formatPostDate(post.publishedAt)}
-              </time>
-              <span aria-hidden className="text-slate-300">·</span>
               <span>{post.readingMinutes} min read</span>
               <span aria-hidden className="text-slate-300">·</span>
               <span className="text-[#F97316]">{post.category}</span>
