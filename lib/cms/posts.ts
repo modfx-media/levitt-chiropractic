@@ -57,7 +57,7 @@ const readPostSummaries = cmsCached("post-summaries", POST_TAGS, async (): Promi
 
 /** Published CMS titles/slugs so Ranked copies of the same article can be skipped. */
 export async function queryPublishedPostSummaries(): Promise<PublishedPostSummary[]> {
-  return withCMS(() => readPostSummaries(), []);
+  return readPostSummaries();
 }
 
 const readPublishedPostDocs = cmsCached("post-docs", POST_TAGS, async () => {
@@ -78,8 +78,11 @@ const readPublishedPostDocs = cmsCached("post-docs", POST_TAGS, async () => {
 /** Published CMS posts merged onto the designed list. The designed list is the fallback. */
 export async function mergePublishedCmsPosts(hardcoded: BlogPost[]): Promise<BlogPost[]> {
   const fallback = sortByPublishedDesc(hardcoded.map(withCanonicalDate));
-  const docs = await withCMS(() => readPublishedPostDocs(), null);
-  if (!docs) return fallback;
+  return withCMS(() => mergePublishedCmsPostDocs(fallback), fallback);
+}
+
+async function mergePublishedCmsPostDocs(fallback: BlogPost[]): Promise<BlogPost[]> {
+  const docs = await readPublishedPostDocs();
 
   const cmsPosts: BlogPost[] = [];
   for (const doc of docs) {
@@ -116,5 +119,5 @@ const readPublishedPostSlugs = cmsCached("post-slugs", POST_TAGS, async (): Prom
 });
 
 export async function queryPublishedPostSlugs(): Promise<string[]> {
-  return withCMS(() => readPublishedPostSlugs(), []);
+  return readPublishedPostSlugs();
 }

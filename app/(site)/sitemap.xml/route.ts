@@ -15,6 +15,7 @@ import { isKeptCityService } from "@/lib/cityServiceRetention";
 import { getAllPosts } from "@/lib/blog";
 import { getLiveRankedBlogPosts } from "@/lib/ranked/posts";
 import { querySitemapOverlay } from "@/lib/cms/queries";
+import { isProductionBuild } from "@/lib/cms/safe";
 import { acceptSitemapExtra, isConsolidatedCityServicePath } from "@/lib/sitemapOverlay";
 import { PSEO_HUB_CONTENT_LASTMOD } from "@/lib/pseo/hubContentDates";
 
@@ -50,7 +51,14 @@ export async function GET() {
     changefreq: "monthly",
   }));
   const localBlogSlugs = new Set(getAllPosts().map((p) => p.slug));
-  const rankedPosts = await getLiveRankedBlogPosts().catch(() => []);
+  let rankedPosts: Awaited<ReturnType<typeof getLiveRankedBlogPosts>> = [];
+  try {
+    rankedPosts = await getLiveRankedBlogPosts();
+  } catch (error) {
+    // A runtime failure must throw so the previous sitemap stays cached.
+    if (!isProductionBuild()) throw error;
+    console.error("[ranked]", error);
+  }
   const rankedBlogEntries: SitemapEntry[] = rankedPosts
     .filter((p) => !localBlogSlugs.has(p.slug))
     .map<SitemapEntry>((p) => ({
@@ -59,7 +67,14 @@ export async function GET() {
       changefreq: "monthly",
     }));
   const blogEntries = [...localBlogEntries, ...rankedBlogEntries];
-  const overlay = await querySitemapOverlay();
+  let overlay: Awaited<ReturnType<typeof querySitemapOverlay>>;
+  try {
+    overlay = await querySitemapOverlay();
+  } catch (error) {
+    if (!isProductionBuild()) throw error;
+    console.error("[cms]", error);
+    overlay = { extra: [], skip: new Set<string>() };
+  }
 
   const allEntries = [
     ...sitemapEntries,

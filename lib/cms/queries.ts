@@ -1,7 +1,6 @@
 import { cmsCached } from "./cache";
 import { inDraftScope } from "./draftScope";
 import { getCMS } from "./payload";
-import { withCMS } from "./safe";
 import { normalizePath } from "./url";
 
 export type RoutedDoc = {
@@ -67,14 +66,13 @@ const readPublishedRouted = cmsCached("routed", CONTENT_TAGS, (normalized: strin
 
 /**
  * Published content for a public path. Inside the draft preview scope it
- * reads the latest draft uncached instead.
+ * reads the latest draft uncached instead. A database error throws so callers
+ * can tell a failed read from a real missing document.
  */
 export async function queryRoutedContentByPath(path: string): Promise<RoutedDoc | null> {
-  return withCMS(async () => {
-    const normalized = normalizePath(path);
-    if (inDraftScope()) return loadRouted(normalized, true);
-    return readPublishedRouted(normalized);
-  }, null);
+  const normalized = normalizePath(path);
+  if (inDraftScope()) return loadRouted(normalized, true);
+  return readPublishedRouted(normalized);
 }
 
 const readPublishedSitemapDocs = cmsCached("sitemap-docs", CONTENT_TAGS, async () => {
@@ -115,7 +113,7 @@ const readPublishedSitemapDocs = cmsCached("sitemap-docs", CONTENT_TAGS, async (
 });
 
 export async function queryPublishedSitemapDocs() {
-  return withCMS(() => readPublishedSitemapDocs(), { pages: [], posts: [] });
+  return readPublishedSitemapDocs();
 }
 
 const readSitemapOverlay = cmsCached("sitemap-overlay", CONTENT_TAGS, async (): Promise<SitemapOverlay> => {
@@ -167,11 +165,6 @@ export async function querySitemapOverlay(): Promise<{
   extra: Array<{ path: string; lastmod?: string }>;
   skip: Set<string>;
 }> {
-  return withCMS(
-    async () => {
-      const overlay = await readSitemapOverlay();
-      return { extra: overlay.extra, skip: new Set(overlay.skip) };
-    },
-    { extra: [], skip: new Set<string>() },
-  );
+  const overlay = await readSitemapOverlay();
+  return { extra: overlay.extra, skip: new Set(overlay.skip) };
 }
