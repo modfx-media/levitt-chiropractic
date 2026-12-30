@@ -13,6 +13,8 @@ const fallbackMeta: Metadata = generateMeta({
   slug: "privacy-policy",
 });
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return withCMSMeta("/privacy-policy", fallbackMeta);
 }

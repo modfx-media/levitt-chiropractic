@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 
+import { cmsAfterChange, cmsAfterDelete } from "../hooks";
 import { authenticated } from "../fields";
 
 export const Media: CollectionConfig = {
@@ -36,6 +37,10 @@ export const Media: CollectionConfig = {
       },
     },
   ],
+  hooks: {
+    afterChange: [cmsAfterChange("media")],
+    afterDelete: [cmsAfterDelete("media")],
+  },
   upload: {
     mimeTypes: ["image/*"],
   },

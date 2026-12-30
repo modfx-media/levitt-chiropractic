@@ -13,6 +13,8 @@ const fallbackMeta: Metadata = generateMeta({
   slug: "good-faith-estimate",
 });
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return withCMSMeta("/good-faith-estimate", fallbackMeta);
 }

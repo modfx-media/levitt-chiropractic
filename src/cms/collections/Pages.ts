@@ -8,7 +8,7 @@ import {
   uniqueOptionalText,
   versionsDrafts,
 } from "../fields";
-import { revalidateDeleted, revalidatePublished } from "../hooks";
+import { cmsAfterChange, cmsAfterDelete } from "../hooks";
 import { previewFromPath } from "../preview";
 
 export const Pages: CollectionConfig = {
@@ -113,8 +113,8 @@ export const Pages: CollectionConfig = {
     },
   ],
   hooks: {
-    afterChange: [revalidatePublished],
-    afterDelete: [revalidateDeleted],
+    afterChange: [cmsAfterChange("pages")],
+    afterDelete: [cmsAfterDelete("pages")],
   },
   versions: versionsDrafts,
 };

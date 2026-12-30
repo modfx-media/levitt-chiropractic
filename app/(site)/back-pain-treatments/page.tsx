@@ -14,6 +14,8 @@ const fallbackMeta: Metadata = generateMeta({
   absoluteTitle: true,
 });
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return withCMSMeta("/back-pain-treatments", fallbackMeta);
 }

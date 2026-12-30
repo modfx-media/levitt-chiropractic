@@ -7,7 +7,7 @@ import { withCMSMeta } from "@/lib/cms/generateMeta";
 import ResourcesHubContent from "@/components/resources/ResourcesHubContent";
 
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const fallbackMeta: Metadata = generateMeta({
   title: "Patient Resources",
   description:

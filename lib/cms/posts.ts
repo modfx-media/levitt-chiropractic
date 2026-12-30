@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/lib/blog";
 import { canonicalPublishDate } from "@/lib/ranked/publish-dates";
 
+import { cmsCached } from "./cache";
 import { getCMS } from "./payload";
 import { cmsDocToBlogPost } from "./postToBlog";
 import { withCMS } from "./safe";
@@ -33,78 +34,87 @@ export type PublishedPostSummary = {
   title: string;
 };
 
+const POST_TAGS = ["cms:posts"];
+
+const readPostSummaries = cmsCached("post-summaries", POST_TAGS, async (): Promise<PublishedPostSummary[]> => {
+  const payload = await getCMS();
+  const result = await payload.find({
+    collection: "posts",
+    depth: 0,
+    draft: false,
+    overrideAccess: false,
+    limit: 1000,
+    pagination: false,
+    where: { _status: { equals: "published" } },
+  });
+  return result.docs.flatMap((doc) => {
+    const slug = typeof doc.slug === "string" ? doc.slug.replace(/^\/+|\/+$/g, "") : "";
+    const title = typeof doc.title === "string" ? doc.title.trim() : "";
+    if (!slug || !title || slug.includes("/")) return [];
+    return [{ slug, title }];
+  });
+});
+
 /** Published CMS titles/slugs so Ranked copies of the same article can be skipped. */
 export async function queryPublishedPostSummaries(): Promise<PublishedPostSummary[]> {
-  return withCMS(async () => {
-    const payload = await getCMS();
-    const result = await payload.find({
-      collection: "posts",
-      depth: 0,
-      draft: false,
-      overrideAccess: false,
-      limit: 1000,
-      pagination: false,
-      where: { _status: { equals: "published" } },
-    });
-    return result.docs.flatMap((doc) => {
-      const slug =
-        typeof doc.slug === "string" ? doc.slug.replace(/^\/+|\/+$/g, "") : "";
-      const title = typeof doc.title === "string" ? doc.title.trim() : "";
-      if (!slug || !title || slug.includes("/")) return [];
-      return [{ slug, title }];
-    });
-  }, []);
+  return withCMS(() => readPostSummaries(), []);
 }
+
+const readPublishedPostDocs = cmsCached("post-docs", POST_TAGS, async () => {
+  const payload = await getCMS();
+  const result = await payload.find({
+    collection: "posts",
+    depth: 2,
+    draft: false,
+    overrideAccess: false,
+    limit: 1000,
+    pagination: false,
+    sort: "-publishedAt",
+    where: { _status: { equals: "published" } },
+  });
+  return result.docs;
+});
 
 /** Published CMS posts merged onto the designed list. The designed list is the fallback. */
 export async function mergePublishedCmsPosts(hardcoded: BlogPost[]): Promise<BlogPost[]> {
   const fallback = sortByPublishedDesc(hardcoded.map(withCanonicalDate));
-  return withCMS(async () => {
-    const payload = await getCMS();
-    const result = await payload.find({
-      collection: "posts",
-      depth: 2,
-      draft: false,
-      overrideAccess: false,
-      limit: 1000,
-      pagination: false,
-      sort: "-publishedAt",
-      where: { _status: { equals: "published" } },
-    });
+  const docs = await withCMS(() => readPublishedPostDocs(), null);
+  if (!docs) return fallback;
 
-    const cmsPosts: BlogPost[] = [];
-    for (const doc of result.docs) {
-      const mapped = cmsDocToBlogPost(doc);
-      if (mapped && !HIDDEN_CMS_POST_SLUGS.has(mapped.slug)) cmsPosts.push(mapped);
-    }
-    const cmsTitles = new Set(cmsPosts.map((post) => normalizePostTitle(post.title)));
+  const cmsPosts: BlogPost[] = [];
+  for (const doc of docs) {
+    const mapped = cmsDocToBlogPost(doc);
+    if (mapped && !HIDDEN_CMS_POST_SLUGS.has(mapped.slug)) cmsPosts.push(mapped);
+  }
+  const cmsTitles = new Set(cmsPosts.map((post) => normalizePostTitle(post.title)));
 
-    const bySlug = new Map<string, BlogPost>();
-    for (const post of fallback) {
-      if (cmsTitles.has(normalizePostTitle(post.title))) continue;
-      bySlug.set(post.slug, post);
-    }
-    for (const mapped of cmsPosts) bySlug.set(mapped.slug, mapped);
-    return sortByPublishedDesc([...bySlug.values()].map(withCanonicalDate));
-  }, fallback);
+  const bySlug = new Map<string, BlogPost>();
+  for (const post of fallback) {
+    if (cmsTitles.has(normalizePostTitle(post.title))) continue;
+    bySlug.set(post.slug, post);
+  }
+  for (const mapped of cmsPosts) bySlug.set(mapped.slug, mapped);
+  return sortByPublishedDesc([...bySlug.values()].map(withCanonicalDate));
 }
 
+const readPublishedPostSlugs = cmsCached("post-slugs", POST_TAGS, async (): Promise<string[]> => {
+  const payload = await getCMS();
+  const result = await payload.find({
+    collection: "posts",
+    depth: 0,
+    draft: false,
+    overrideAccess: false,
+    limit: 1000,
+    pagination: false,
+    where: { _status: { equals: "published" } },
+  });
+  return result.docs
+    .map((doc) => (typeof doc.slug === "string" ? doc.slug.replace(/^\/+|\/+$/g, "") : ""))
+    .filter(
+      (slug) => slug.length > 0 && !slug.includes("/") && !HIDDEN_CMS_POST_SLUGS.has(slug),
+    );
+});
+
 export async function queryPublishedPostSlugs(): Promise<string[]> {
-  return withCMS(async () => {
-    const payload = await getCMS();
-    const result = await payload.find({
-      collection: "posts",
-      depth: 0,
-      draft: false,
-      overrideAccess: false,
-      limit: 1000,
-      pagination: false,
-      where: { _status: { equals: "published" } },
-    });
-    return result.docs
-      .map((doc) => (typeof doc.slug === "string" ? doc.slug.replace(/^\/+|\/+$/g, "") : ""))
-      .filter(
-        (slug) => slug.length > 0 && !slug.includes("/") && !HIDDEN_CMS_POST_SLUGS.has(slug),
-      );
-  }, []);
+  return withCMS(() => readPublishedPostSlugs(), []);
 }

@@ -1,7 +1,5 @@
-import { draftMode } from "next/headers";
 import type { ReactNode } from "react";
 
-import { LivePreviewListener } from "@/components/cms/LivePreviewListener";
 import { RenderRoutedContent } from "@/components/cms/RenderRoutedContent";
 import {
   childrenAreDesigned,
@@ -17,14 +15,11 @@ export async function CMSRoute({
   path: string;
   children: ReactNode;
 }) {
-  const [routed, draft] = await Promise.all([
-    queryRoutedContentByPath(path),
-    draftMode().catch(() => ({ isEnabled: false })),
-  ]);
+  const routed = await queryRoutedContentByPath(path);
 
-  // Designed routes always render `children`. A published or previewed CMS
-  // doc contributes SEO and schema only. The generic block renderer is for
-  // CMS-only paths whose layout actually has content.
+  // Designed routes always render `children`. A published CMS doc contributes
+  // SEO and schema only. The generic block renderer is for CMS-only paths
+  // whose layout actually has content. Drafts render at /next/draft.
   const body = selectRoutedBody({
     hasDesignedPage: childrenAreDesigned(children),
     doc: routed,
@@ -34,10 +29,5 @@ export async function CMSRoute({
       <RenderRoutedContent doc={routed} />
     ) : null;
 
-  return (
-    <>
-      {draft.isEnabled ? <LivePreviewListener /> : null}
-      {pickRoutedNode(body, children, generic)}
-    </>
-  );
+  return <>{pickRoutedNode(body, children, generic)}</>;
 }

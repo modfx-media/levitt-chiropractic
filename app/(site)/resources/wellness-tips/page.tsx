@@ -7,7 +7,7 @@ import { withCMSMeta } from "@/lib/cms/generateMeta";
 import WellnessTipsContent from "@/components/resources/WellnessTipsContent";
 
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const fallbackMeta: Metadata = generateMeta({
   title: "Spinal Wellness Tips",
   description:

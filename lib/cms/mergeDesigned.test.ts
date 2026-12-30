@@ -440,6 +440,7 @@ test("every designed site route keeps its component inside CMSRoute", () => {
   for (const file of pages) {
     const source = readFileSync(file, "utf8");
     const rel = path.relative(siteRoot, file);
+    if (rel.startsWith(`next${path.sep}`)) continue;
     assert.match(source, /withCMSMeta|blogHeadMetadata/, `${rel} must merge CMS metadata`);
     if (!source.includes("CMSRoute")) continue;
     if (rel === "[...path]/page.tsx") {

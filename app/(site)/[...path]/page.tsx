@@ -13,6 +13,13 @@ function pathnameFrom(segments: string[]) {
   return `/${segments.filter(Boolean).join("/")}`.replace(/\/+/g, "/") || "/";
 }
 
+export const revalidate = 3600;
+
+/** Nothing is prebuilt here. CMS-only paths render on first request and revalidate hourly. */
+export function generateStaticParams(): Array<{ path: string[] }> {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: {

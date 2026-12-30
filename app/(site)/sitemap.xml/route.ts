@@ -18,8 +18,7 @@ import { querySitemapOverlay } from "@/lib/cms/queries";
 import { acceptSitemapExtra, isConsolidatedCityServicePath } from "@/lib/sitemapOverlay";
 import { PSEO_HUB_CONTENT_LASTMOD } from "@/lib/pseo/hubContentDates";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export async function GET() {
   const lastmod = new Date().toISOString();
