@@ -1,6 +1,11 @@
 import type { CollectionConfig } from "payload";
 
-import { revalidateCatalog, revalidateCatalogDeleted } from "../hooks";
+import { cmsAfterChange, cmsAfterDelete } from "../hooks";
+
+const catalogHooks = (collection: string) => ({
+  afterChange: [cmsAfterChange(collection, { layout: true })],
+  afterDelete: [cmsAfterDelete(collection, { layout: true })],
+});
 import { authenticated } from "../fields";
 
 const publicRead = {
@@ -17,7 +22,7 @@ export const Cities: CollectionConfig = {
     defaultColumns: ["name", "slug", "region", "distanceMi"],
   },
   access: publicRead,
-  hooks: { afterChange: [revalidateCatalog], afterDelete: [revalidateCatalogDeleted] },
+  hooks: catalogHooks("cities"),
   fields: [
     { name: "slug", type: "text", required: true, unique: true, index: true },
     { name: "name", type: "text", required: true },
@@ -46,7 +51,7 @@ export const PracticeServices: CollectionConfig = {
   slug: "practice-services",
   admin: { useAsTitle: "name", defaultColumns: ["name", "slug"] },
   access: publicRead,
-  hooks: { afterChange: [revalidateCatalog], afterDelete: [revalidateCatalogDeleted] },
+  hooks: catalogHooks("practice-services"),
   fields: [
     { name: "slug", type: "text", required: true, unique: true, index: true },
     { name: "name", type: "text", required: true },
@@ -70,7 +75,7 @@ export const Conditions: CollectionConfig = {
   slug: "conditions",
   admin: { useAsTitle: "name", defaultColumns: ["name", "slug"] },
   access: publicRead,
-  hooks: { afterChange: [revalidateCatalog], afterDelete: [revalidateCatalogDeleted] },
+  hooks: catalogHooks("conditions"),
   fields: [
     { name: "slug", type: "text", required: true, unique: true, index: true },
     { name: "name", type: "text", required: true },
@@ -83,7 +88,7 @@ export const Faqs: CollectionConfig = {
   slug: "faqs",
   admin: { useAsTitle: "path", defaultColumns: ["path", "updatedAt"] },
   access: publicRead,
-  hooks: { afterChange: [revalidateCatalog], afterDelete: [revalidateCatalogDeleted] },
+  hooks: catalogHooks("faqs"),
   fields: [
     { name: "path", type: "text", required: true, unique: true, index: true },
     { name: "eyebrow", type: "text" },
@@ -104,7 +109,7 @@ export const Testimonials: CollectionConfig = {
   slug: "testimonials",
   admin: { useAsTitle: "name", defaultColumns: ["name", "rating"] },
   access: publicRead,
-  hooks: { afterChange: [revalidateCatalog], afterDelete: [revalidateCatalogDeleted] },
+  hooks: catalogHooks("testimonials"),
   fields: [
     { name: "name", type: "text", required: true },
     { name: "quote", type: "textarea", required: true },
@@ -118,7 +123,7 @@ export const TeamMembers: CollectionConfig = {
   labels: { singular: "Team member", plural: "Team" },
   admin: { useAsTitle: "name", defaultColumns: ["name", "jobTitle"] },
   access: publicRead,
-  hooks: { afterChange: [revalidateCatalog], afterDelete: [revalidateCatalogDeleted] },
+  hooks: catalogHooks("team"),
   fields: [
     { name: "name", type: "text", required: true },
     { name: "shortName", type: "text" },

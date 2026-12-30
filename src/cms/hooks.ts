@@ -1,41 +1,9 @@
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from "payload";
 
-async function safeRevalidate(path: string | null | undefined) {
-  if (!path || !path.startsWith("/")) return;
-  try {
-    const { revalidatePath, revalidateTag } = await import("next/cache");
-    revalidatePath(path);
-    if (path === "/blog" || path.startsWith("/blog/")) revalidatePath("/blog");
-    revalidatePath("/sitemap.xml");
-    revalidateTag("cms", { expire: 0 });
-  } catch (error) {
-    console.error("[cms] revalidate failed", error);
-  }
-}
-
-/** Header, footer, site settings, and catalog edits change the shell on every designed page. */
-export async function revalidateDesignedShell(): Promise<void> {
-  try {
-    const { revalidatePath, revalidateTag } = await import("next/cache");
-    revalidatePath("/", "layout");
-    revalidatePath("/sitemap.xml");
-    revalidatePath("/blog");
-    revalidateTag("cms", { expire: 0 });
-  } catch (error) {
-    console.error("[cms] revalidate failed", error);
-  }
-}
-
-async function revalidateCatalogDoc(doc: { path?: unknown } | null | undefined) {
-  await revalidateDesignedShell();
-  await safeRevalidate(typeof doc?.path === "string" ? doc.path : undefined);
-  return doc;
-}
-
-export const revalidateCatalog: CollectionAfterChangeHook = async ({ doc }) => revalidateCatalogDoc(doc);
-
-export const revalidateCatalogDeleted: CollectionAfterDeleteHook = async ({ doc }) => {
-  await revalidateCatalogDoc(doc);
+type RevalidateOptions = {
+  collection?: string;
+  paths?: unknown[];
+  layout?: boolean;
 };
 
 type StatusDoc = {
@@ -59,17 +27,65 @@ export function pathsToRevalidate(doc?: StatusDoc | null, previousDoc?: StatusDo
   return paths;
 }
 
-export const revalidatePublished: CollectionAfterChangeHook = async ({
-  doc,
-  previousDoc,
-}) => {
-  for (const path of pathsToRevalidate(doc, previousDoc)) await safeRevalidate(path);
-  return doc;
-};
+function publicPaths(values: unknown[]): string[] {
+  const out = new Set<string>();
+  for (const value of values) {
+    if (typeof value !== "string" || !value.startsWith("/")) continue;
+    out.add(value);
+    if (value.startsWith("/blog/")) out.add("/blog");
+  }
+  return [...out];
+}
 
-export const revalidateDeleted: CollectionAfterDeleteHook = async ({ doc }) => {
-  const path = typeof doc?.path === "string" ? doc.path : undefined;
-  if (doc?._status === "published" || path) await safeRevalidate(path);
-  await revalidateDesignedShell();
-  return doc;
-};
+/**
+ * Drops cached CMS data (every `cms` entry, plus the collection tag) and the
+ * HTML of the given paths. A cache miss must never fail a save, so errors are logged.
+ */
+export async function revalidateCms({ collection, paths = [], layout = false }: RevalidateOptions = {}): Promise<void> {
+  try {
+    const { revalidatePath, revalidateTag } = await import("next/cache");
+    revalidateTag("cms", "max");
+    if (collection) revalidateTag(`cms:${collection}`, "max");
+    if (layout) revalidatePath("/", "layout");
+    for (const path of publicPaths(paths)) revalidatePath(path);
+  } catch (error) {
+    console.error("[cms] revalidate failed", error);
+  }
+}
+
+/** Header, footer, site settings, and catalog edits change the shell on every designed page. */
+export async function revalidateDesignedShell(): Promise<void> {
+  await revalidateCms({ collection: "globals", layout: true, paths: ["/blog", "/sitemap.xml"] });
+}
+
+export function cmsAfterChange(
+  collection: string,
+  options: { layout?: boolean } = {},
+): CollectionAfterChangeHook {
+  return async ({ doc, previousDoc, context }) => {
+    if (!context?.disableRevalidate) {
+      await revalidateCms({
+        collection,
+        layout: options.layout,
+        paths: pathsToRevalidate(doc as StatusDoc, previousDoc as StatusDoc | undefined),
+      });
+    }
+    return doc;
+  };
+}
+
+export function cmsAfterDelete(
+  collection: string,
+  options: { layout?: boolean } = {},
+): CollectionAfterDeleteHook {
+  return async ({ doc, context }) => {
+    if (!context?.disableRevalidate) {
+      await revalidateCms({
+        collection,
+        layout: options.layout,
+        paths: [typeof doc?.path === "string" ? doc.path : undefined],
+      });
+    }
+    return doc;
+  };
+}

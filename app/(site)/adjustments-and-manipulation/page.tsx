@@ -15,6 +15,8 @@ const fallbackMeta: Metadata = generateMeta({
   image: "/images/adjustment-1.jpg",
 });
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return withCMSMeta("/adjustments-and-manipulation", fallbackMeta);
 }

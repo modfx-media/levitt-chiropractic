@@ -13,6 +13,8 @@ const fallbackMeta: Metadata = generateMeta({
   slug: "contact/new-patient-appointment",
 });
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return withCMSMeta("/contact/new-patient-appointment", fallbackMeta);
 }

@@ -13,6 +13,8 @@ const fallbackMeta: Metadata = generateMeta({
   slug: "hipaa-policy",
 });
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return withCMSMeta("/hipaa-policy", fallbackMeta);
 }

@@ -24,3 +24,10 @@ export async function withCMSMeta(
     return mergeCmsMetadata(fallback, routed.doc, path);
   }, fallback);
 }
+
+/** Metadata lookup that throws on a database error instead of caching fallback tags. */
+export async function cmsMetaOrThrow(path: string, fallback: Metadata): Promise<Metadata> {
+  const routed = await queryRoutedContentByPath(path);
+  if (!routed) return fallback;
+  return mergeCmsMetadata(fallback, routed.doc, path);
+}

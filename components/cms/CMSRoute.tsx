@@ -1,7 +1,5 @@
-import { draftMode } from "next/headers";
 import type { ReactNode } from "react";
 
-import { LivePreviewListener } from "@/components/cms/LivePreviewListener";
 import { RenderRoutedContent } from "@/components/cms/RenderRoutedContent";
 import {
   childrenAreDesigned,
@@ -9,6 +7,7 @@ import {
   selectRoutedBody,
 } from "@/lib/cms/mergeDesigned";
 import { queryRoutedContentByPath } from "@/lib/cms/queries";
+import { uncachedFallback } from "@/lib/cms/safe";
 
 export async function CMSRoute({
   path,
@@ -17,16 +16,23 @@ export async function CMSRoute({
   path: string;
   children: ReactNode;
 }) {
-  const [routed, draft] = await Promise.all([
-    queryRoutedContentByPath(path),
-    draftMode().catch(() => ({ isEnabled: false })),
-  ]);
+  const designed = childrenAreDesigned(children);
+  let routed = null;
+  try {
+    routed = await queryRoutedContentByPath(path);
+  } catch (error) {
+    // A designed page can still render its own fallback. A CMS-only path must
+    // not turn a database error into a cached 404.
+    if (!designed) throw error;
+    console.error("[cms]", error);
+    routed = await uncachedFallback(null);
+  }
 
-  // Designed routes always render `children`. A published or previewed CMS
-  // doc contributes SEO and schema only. The generic block renderer is for
-  // CMS-only paths whose layout actually has content.
+  // Designed routes always render `children`. A published CMS doc contributes
+  // SEO and schema only. The generic block renderer is for CMS-only paths
+  // whose layout actually has content. Drafts render at /next/draft.
   const body = selectRoutedBody({
-    hasDesignedPage: childrenAreDesigned(children),
+    hasDesignedPage: designed,
     doc: routed,
   });
   const generic =
@@ -34,10 +40,5 @@ export async function CMSRoute({
       <RenderRoutedContent doc={routed} />
     ) : null;
 
-  return (
-    <>
-      {draft.isEnabled ? <LivePreviewListener /> : null}
-      {pickRoutedNode(body, children, generic)}
-    </>
-  );
+  return <>{pickRoutedNode(body, children, generic)}</>;
 }

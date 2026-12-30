@@ -3,8 +3,8 @@ import type { GlobalAfterChangeHook, GlobalConfig } from "payload";
 import { authenticated } from "./fields";
 import { revalidateDesignedShell } from "./hooks";
 
-const revalidateGlobal: GlobalAfterChangeHook = async ({ doc }) => {
-  await revalidateDesignedShell();
+const revalidateGlobal: GlobalAfterChangeHook = async ({ doc, context }) => {
+  if (!context?.disableRevalidate) await revalidateDesignedShell();
   return doc;
 };
 

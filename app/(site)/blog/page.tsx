@@ -9,8 +9,9 @@ import { mergePublishedCmsPosts } from "@/lib/cms/posts";
 import { BlogIndexContent } from "@/components/blog/BlogIndexContent";
 import { getLiveRankedBlogPosts } from "@/lib/ranked/posts";
 import { rankedToBlogPost } from "@/lib/ranked/adapter";
+import { uncachedFallback } from "@/lib/cms/safe";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 const fallbackMeta: Metadata = generateMeta({
   title: "Blog & Insights",
@@ -26,7 +27,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page() {
   const content = await loadPageContent("/blog");
   const localPosts = getAllPosts();
-  const rankedPosts = await getLiveRankedBlogPosts();
+  let rankedPosts: Awaited<ReturnType<typeof getLiveRankedBlogPosts>> = [];
+  try {
+    rankedPosts = await getLiveRankedBlogPosts();
+  } catch (error) {
+    console.error("[ranked]", error);
+    rankedPosts = await uncachedFallback([]);
+  }
   const localSlugs = new Set(localPosts.map((p) => p.slug));
   const converted = rankedPosts
     .filter((p) => !localSlugs.has(p.slug))

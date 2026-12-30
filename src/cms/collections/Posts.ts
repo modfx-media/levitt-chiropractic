@@ -8,7 +8,7 @@ import {
   uniqueOptionalText,
   versionsDrafts,
 } from "../fields";
-import { revalidateDeleted, revalidatePublished } from "../hooks";
+import { cmsAfterChange, cmsAfterDelete } from "../hooks";
 import { previewFromSlugPrefix } from "../preview";
 
 const preview = previewFromSlugPrefix("/blog");
@@ -89,8 +89,8 @@ export const Posts: CollectionConfig = {
     },
   ],
   hooks: {
-    afterChange: [revalidatePublished],
-    afterDelete: [revalidateDeleted],
+    afterChange: [cmsAfterChange("posts")],
+    afterDelete: [cmsAfterDelete("posts")],
   },
   versions: versionsDrafts,
 };

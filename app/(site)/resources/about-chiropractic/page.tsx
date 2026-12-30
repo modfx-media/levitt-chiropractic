@@ -13,6 +13,8 @@ const fallbackMeta: Metadata = generateMeta({
   slug: "resources/about-chiropractic",
 });
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return withCMSMeta("/resources/about-chiropractic", fallbackMeta);
 }

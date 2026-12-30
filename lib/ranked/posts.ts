@@ -61,11 +61,15 @@ function isDuplicateOfExisting(
 async function resolveArticleHtml(
   item: RankedContentListItem,
   detail: RankedContentDetail | null,
-): Promise<string | null> {
+): Promise<string> {
   const fromRanked = detail?.content_body?.trim()
   if (fromRanked) return fromRanked
   const docUrl = detail?.document_url || detail?.source_url || item.document_url || item.source_url
-  return fetchGoogleDocHtml(docUrl)
+  const html = await fetchGoogleDocHtml(docUrl)
+  if (!html) {
+    throw new Error(`[ranked] article HTML missing for ${item.id}`)
+  }
+  return html
 }
 
 function relatedFromLocal(excludeSlug: string): { title: string; slug: string }[] {
@@ -95,102 +99,86 @@ export async function getLiveRankedBlogPosts(
   if (!process.env.RANKED_API_KEY || !id) return []
 
   if (id !== LEVITT_RANKED_PROJECT_ID) {
-    console.error(
+    throw new Error(
       `[ranked] Wrong RANKED_PROJECT_ID (${id}). Expected Levitt only: ${LEVITT_RANKED_PROJECT_ID}`,
     )
-    return []
   }
 
-  try {
-    const items = await listRankedContent(id)
-    const local = getLocalBlogPosts()
-    const cms = await queryPublishedPostSummaries().catch(() => [])
-    const candidates = items
-      .filter(
-        (item) =>
-          isBlogContentType(item.content_type) &&
-          isRankedPostLive(item.status, rankedPublishDate(item)) &&
-          !HIDDEN_RANKED_CONTENT_IDS.has(item.id) &&
-          !HIDDEN_RANKED_TITLE_SLUGS.has(slugFromTitle(item.title)) &&
-          !isDuplicateOfExisting(item.title, local) &&
-          !isDuplicateOfExisting(item.title, cms),
-      )
-      .sort((a, b) => {
-        const da = rankedPublishDate(a)
-        const db = rankedPublishDate(b)
-        return da.localeCompare(db) || a.title.localeCompare(b.title)
-      })
-    const taken = new Set(local.map((p) => p.slug))
-    const takenDates = new Set(local.map((p) => p.publishDate.slice(0, 10)))
-
-    const resolved = await Promise.all(
-      candidates.map(async (item) => {
-        let detail: RankedContentDetail | null = null
-        try {
-          detail = await getRankedContentDetail(item.id, id)
-        } catch (err) {
-          console.error(`[ranked] detail failed for ${item.id}`, err)
-        }
-        try {
-          const html = await resolveArticleHtml(item, detail)
-          if (!html) return null
-          return { source: detail ?? item, html }
-        } catch (err) {
-          console.error(`[ranked] article HTML failed for ${item.id}`, err)
-          return null
-        }
-      }),
+  const items = await listRankedContent(id)
+  const local = getLocalBlogPosts()
+  const cms = await queryPublishedPostSummaries()
+  const candidates = items
+    .filter(
+      (item) =>
+        isBlogContentType(item.content_type) &&
+        isRankedPostLive(item.status, rankedPublishDate(item)) &&
+        !HIDDEN_RANKED_CONTENT_IDS.has(item.id) &&
+        !HIDDEN_RANKED_TITLE_SLUGS.has(slugFromTitle(item.title)) &&
+        !isDuplicateOfExisting(item.title, local) &&
+        !isDuplicateOfExisting(item.title, cms),
     )
+    .sort((a, b) => {
+      const da = rankedPublishDate(a)
+      const db = rankedPublishDate(b)
+      return da.localeCompare(db) || a.title.localeCompare(b.title)
+    })
+  const taken = new Set(local.map((p) => p.slug))
+  const takenDates = new Set(local.map((p) => p.publishDate.slice(0, 10)))
 
-    const posts: BlogPostData[] = []
-    const usedCovers = reservedCoverUrls()
-    for (const row of resolved) {
-      if (!row) continue
-      const { source, html } = row
-      const slug = uniqueSlug(source.title, source.id, taken)
-      const canonical = canonicalPublishDate(source.title, slug)
-      const publishDate =
-        canonical ??
-        nextFreePublishDate(
-          publishDateFromRanked(source.scheduled_date, source.created_at),
-          takenDates,
-        )
-      const post = htmlToBlogPost({
-        title: source.title,
-        html,
-        description: source.description,
-        publishDate,
-        slug,
-        coverImage: source.featured_image_url,
-      })
-      if (!post) continue
-      takenDates.add(publishDate)
-      const featured = source.featured_image_url?.trim() || ''
-      const featuredIsUnique =
-        featured !== '' && featured !== DEFAULT_COVER && !usedCovers.has(featured)
-      const committed = committedCoverUrl(slug)
-      post.coverImage =
-        committed ??
-        (featuredIsUnique
-          ? featured
-          : await getRankedCoverImage({
-              contentId: source.id,
-              title: source.title,
-              slug,
-              generate: Boolean(opts.generateCovers) || opts.generateForSlug === slug,
-              taken: usedCovers,
-            }))
-      post.coverAlt = rankedCoverAlt(slug, source.title)
-      post.relatedPosts = relatedFromLocal(slug)
-      posts.push(post)
-      taken.add(slug)
-      usedCovers.add(post.coverImage)
+  const resolved = await Promise.all(
+    candidates.map(async (item) => {
+      const detail = await getRankedContentDetail(item.id, id)
+      const html = await resolveArticleHtml(item, detail)
+      return { source: detail ?? item, html }
+    }),
+  )
+
+  const posts: BlogPostData[] = []
+  const usedCovers = reservedCoverUrls()
+  for (const row of resolved) {
+    const { source, html } = row
+    const slug = uniqueSlug(source.title, source.id, taken)
+    const canonical = canonicalPublishDate(source.title, slug)
+    const publishDate =
+      canonical ??
+      nextFreePublishDate(
+        publishDateFromRanked(source.scheduled_date, source.created_at),
+        takenDates,
+      )
+    const post = htmlToBlogPost({
+      title: source.title,
+      html,
+      description: source.description,
+      publishDate,
+      slug,
+      coverImage: source.featured_image_url,
+    })
+    if (!post) {
+      throw new Error(`[ranked] article ${source.id} did not produce a blog post`)
     }
-    return posts
-  } catch (err) {
-    console.error('[ranked] failed to load content calendar', err)
-    return []
+    takenDates.add(publishDate)
+    const featured = source.featured_image_url?.trim() || ''
+    const featuredIsUnique =
+      featured !== '' && featured !== DEFAULT_COVER && !usedCovers.has(featured)
+    const committed = committedCoverUrl(slug)
+    post.coverImage =
+      committed ??
+      (featuredIsUnique
+        ? featured
+        : await getRankedCoverImage({
+            contentId: source.id,
+            title: source.title,
+            slug,
+            generate: Boolean(opts.generateCovers) || opts.generateForSlug === slug,
+            taken: usedCovers,
+          }))
+    post.coverAlt = rankedCoverAlt(slug, source.title)
+    post.relatedPosts = relatedFromLocal(slug)
+    posts.push(post)
+    taken.add(slug)
+    usedCovers.add(post.coverImage)
   }
+  return posts
 }
 
 export async function getLiveRankedBlogPost(slug: string): Promise<BlogPostData | undefined> {

@@ -27,6 +27,6 @@ export async function POST(request: Request) {
   const { revalidatePath, revalidateTag } = await import("next/cache");
   await revalidateDesignedShell();
   for (const path of paths) revalidatePath(path);
-  revalidateTag("cms", { expire: 0 });
+  revalidateTag("cms", "max");
   return NextResponse.json({ ok: true, paths: paths.length });
 }
