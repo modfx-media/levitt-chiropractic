@@ -8,6 +8,7 @@ import { siteMapDefaults as defaults } from "@/lib/designed/defaults/siteMap";
 import { mergeContent } from "@/lib/designed/merge";
 import type { ServedCity } from "@/lib/areasData";
 import { pseoServices } from "@/lib/pseoServices";
+import { KEPT_CITY_SERVICES, cityServicePublicHref } from "@/lib/cityServiceRetention";
 import { CtaCard } from "@/components/services/CtaCard";
 import { LocationStrip } from "@/components/services/LocationStrip";
 import { ServiceHero } from "@/components/services/ServiceHero";
@@ -30,8 +31,10 @@ export default function SiteMapContent({
 }) {
   const copy = mergeContent(defaults, content);
   const totalLinks = copy.sections.reduce((sum, s) => sum + s.links.length, 0);
-  const totalAreaPages =
-    1 + servedCities.length + servedCities.length * pseoServices.length;
+  const keptAreaServices = KEPT_CITY_SERVICES.filter((entry) =>
+    servedCities.some((city) => city.slug === entry.citySlug),
+  );
+  const totalAreaPages = 1 + servedCities.length + keptAreaServices.length;
 
   return (
     <>
@@ -161,9 +164,7 @@ export default function SiteMapContent({
               className="mx-auto mt-4 block h-1 w-16 rounded-full bg-[#F97316]"
             />
             <p className="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg">
-              {copy.areas.bodyPrefix}
-              {pseoServices.length}
-              {copy.areas.bodySuffix}
+              {copy.areas.body}
             </p>
           </motion.div>
 
@@ -202,26 +203,32 @@ export default function SiteMapContent({
                       {copy.areas.overviewSuffix}
                     </Link>
                   </li>
-                  {pseoServices.map((s) => (
-                    <li key={s.slug}>
-                      <Link
-                        href={`${copy.areas.basePath}/${c.slug}/${s.slug}`}
-                        className="flex items-start gap-2 rounded-md px-2 py-1.5 text-sm text-slate-700 transition-colors hover:bg-orange-50 hover:text-[#F97316]"
-                      >
-                        <span
-                          aria-hidden
-                          className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#F97316]/60"
-                        />
-                        <span>
-                          {s.name}{" "}
-                          <span className="text-slate-400">
-                            {copy.areas.inLabel}
-                            {c.name}
-                          </span>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
+                  {keptAreaServices
+                    .filter((entry) => entry.citySlug === c.slug)
+                    .map((entry) => {
+                      const service = pseoServices.find((s) => s.slug === entry.serviceSlug);
+                      if (!service) return null;
+                      return (
+                        <li key={entry.serviceSlug}>
+                          <Link
+                            href={cityServicePublicHref(entry.citySlug, entry.serviceSlug)}
+                            className="flex items-start gap-2 rounded-md px-2 py-1.5 text-sm text-slate-700 transition-colors hover:bg-orange-50 hover:text-[#F97316]"
+                          >
+                            <span
+                              aria-hidden
+                              className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#F97316]/60"
+                            />
+                            <span>
+                              {service.name}{" "}
+                              <span className="text-slate-400">
+                                {copy.areas.inLabel}
+                                {c.name}
+                              </span>
+                            </span>
+                          </Link>
+                        </li>
+                      );
+                    })}
                 </ul>
               </details>
             ))}
